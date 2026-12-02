@@ -53,7 +53,7 @@ for a in ALL:
     d.text((72,y+50), f"{a['mins']} min read", font=sans(19,False), fill=MUTED)
 
     bf=sans(22); d.text((72,H-70), "BUILDTEK  EVENTS", font=bf, fill=WHITE)
-    d.text((72+d.textlength("BUILDTEK  EVENTS",font=bf)+22, H-68), "buildtek.in", font=sans(19,False), fill=GOLD)
+    d.text((72+d.textlength("BUILDTEK  EVENTS",font=bf)+22, H-68), "buildtekevents.com", font=sans(19,False), fill=GOLD)
 
     p=f"assets/og/{a['slug']}.jpg"
     im.save(p,'JPEG',quality=86,optimize=True,progressive=True)

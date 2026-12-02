@@ -1,15 +1,15 @@
 # AI-SEC Global Summit 2027: Event Directory & Backlink Distribution Pack
 
-Use this verified document to distribute the official summit listing to international event directories, cybersecurity conference calendars, CISO communities, and syndication platforms. Every submission builds high-relevance, organic backlinks pointing directly to `https://buildtek.in/aisecsummit.html`.
+Use this verified document to distribute the official summit listing to international event directories, cybersecurity conference calendars, CISO communities, and syndication platforms. Every submission builds high-relevance, organic backlinks pointing directly to `https://buildtekevents.com/aisecsummit.html`.
 
 ---
 
 ## 1. Master Event Dossier
 
 - **Official Event Name:** AI-SEC Global Summit 2027
-- **Organiser:** BuildTek Events (`https://buildtek.in`)
-- **Official Website:** `https://buildtek.in/aisecsummit.html`
-- **Registration URL:** `https://buildtek.in/ai-sec-register.html`
+- **Organiser:** BuildTek Events (`https://buildtekevents.com`)
+- **Official Website:** `https://buildtekevents.com/aisecsummit.html`
+- **Registration URL:** `https://buildtekevents.com/ai-sec-register.html`
 - **Event Date:** 12 February 2027
 - **Time:** 08:00 AM – 02:05 PM ET (13:00 – 19:05 UTC / 18:30 – 00:35 IST)
 - **Format:** 100% Virtual Global Executive Summit
@@ -26,7 +26,7 @@ Use this verified document to distribute the official summit listing to internat
   - 30-Day On-Demand Replay Portal
   - International Virtual Participation
 - **Pass Tiers:** Standard Virtual Pass ($199 USD), Executive Delegate Pass ($399 USD), Solution Provider Pass ($999 USD).
-- **Official Inquiries:** `info@buildtek.in` | WhatsApp: `+91 9226348550`
+- **Official Inquiries:** `info@buildtekevents.com` | WhatsApp: `+91 9226348550`
 
 ---
 
@@ -36,8 +36,8 @@ Use this verified document to distribute the official summit listing to internat
 *For 10times, Dev.events, AllConferenceAlert, TechEvents.online*
 
 > **AI-SEC Global Summit 2027** is a 100% virtual executive cybersecurity summit convening on 12 February 2027 (08:00 AM – 02:05 PM ET). Exploring "The New AI-Driven Cybersecurity Battlefield", attendance is strictly capped at 200 delegates, including 50+ enterprise CISOs. Tracks include Offensive AI (deepfakes, prompt injection, model exploitation) and Defensive AI (LLM firewalls, autonomous SOC, AI governance). Features Zero Vendor Pitches, Chatham House Rule sessions, and an Executive CISO Roundtable.  
-> Official Website: https://buildtek.in/aisecsummit.html  
-> Registration: https://buildtek.in/ai-sec-register.html
+> Official Website: https://buildtekevents.com/aisecsummit.html  
+> Registration: https://buildtekevents.com/ai-sec-register.html
 
 ---
 
@@ -60,8 +60,8 @@ Use this verified document to distribute the official summit listing to internat
 > - Executive CISO Roundtable: Closed-door strategic session for executive delegates.
 > - Full 30-Day On-Demand Replay Portal included with every pass.
 > 
-> Official Briefing: https://buildtek.in/aisecsummit.html  
-> Pass Registration: https://buildtek.in/ai-sec-register.html
+> Official Briefing: https://buildtekevents.com/aisecsummit.html  
+> Pass Registration: https://buildtekevents.com/ai-sec-register.html
 
 ---
 
@@ -86,9 +86,9 @@ Use this verified document to distribute the official summit listing to internat
 > Standard Virtual Passes ($199 USD), Executive Delegate Passes ($399 USD), and Solution Provider Passes ($999 USD) are now open for vetted clearance.
 > 
 > **Official Summit Information:**  
-> Website: [https://buildtek.in/aisecsummit.html](https://buildtek.in/aisecsummit.html)  
-> Delegate Registration: [https://buildtek.in/ai-sec-register.html](https://buildtek.in/ai-sec-register.html)  
-> Email: info@buildtek.in
+> Website: [https://buildtekevents.com/aisecsummit.html](https://buildtekevents.com/aisecsummit.html)  
+> Delegate Registration: [https://buildtekevents.com/ai-sec-register.html](https://buildtekevents.com/ai-sec-register.html)  
+> Email: info@buildtekevents.com
 
 ---
 
@@ -96,17 +96,17 @@ Use this verified document to distribute the official summit listing to internat
 
 | Directory | Submission Link | Target URL | Link Type |
 | :--- | :--- | :--- | :---: |
-| **Dev.events** | `https://dev.events/submit` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **10times** | `https://10times.com/add-event` | `https://buildtek.in/aisecsummit.html` | Nofollow |
-| **Eventbrite** | `https://www.eventbrite.com/` | `https://buildtek.in/aisecsummit.html` | Nofollow |
-| **TechEvents.online** | `https://www.techevents.online/submit-event/` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **AllConferenceAlert** | `https://www.allconferencealert.com/add_event.php` | `https://buildtek.in/aisecsummit.html` | Nofollow |
-| **ConferenceAlerts.com** | `https://conferencealerts.com/add-event` | `https://buildtek.in/aisecsummit.html` | Nofollow |
-| **InfoSec-Conferences.com** | `https://infosec-conferences.com/submit-event/` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **PRLog.org** | `https://www.prlog.org/` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **IssueWire** | `https://www.issuewire.com/` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **OpenPR** | `https://www.openpr.com/` | `https://buildtek.in/aisecsummit.html` | Dofollow |
-| **Clocate** | `https://www.clocate.com/add-event/` | `https://buildtek.in/aisecsummit.html` | Nofollow |
+| **Dev.events** | `https://dev.events/submit` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **10times** | `https://10times.com/add-event` | `https://buildtekevents.com/aisecsummit.html` | Nofollow |
+| **Eventbrite** | `https://www.eventbrite.com/` | `https://buildtekevents.com/aisecsummit.html` | Nofollow |
+| **TechEvents.online** | `https://www.techevents.online/submit-event/` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **AllConferenceAlert** | `https://www.allconferencealert.com/add_event.php` | `https://buildtekevents.com/aisecsummit.html` | Nofollow |
+| **ConferenceAlerts.com** | `https://conferencealerts.com/add-event` | `https://buildtekevents.com/aisecsummit.html` | Nofollow |
+| **InfoSec-Conferences.com** | `https://infosec-conferences.com/submit-event/` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **PRLog.org** | `https://www.prlog.org/` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **IssueWire** | `https://www.issuewire.com/` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **OpenPR** | `https://www.openpr.com/` | `https://buildtekevents.com/aisecsummit.html` | Dofollow |
+| **Clocate** | `https://www.clocate.com/add-event/` | `https://buildtekevents.com/aisecsummit.html` | Nofollow |
 
 ---
 
@@ -119,5 +119,5 @@ Submit a Pull Request to these high-relevance open-source lists:
 
 **Entry format:**
 ```markdown
-- [AI-SEC Global Summit 2027](https://buildtek.in/aisecsummit.html) - Feb 12, 2027 | 100% Virtual Executive Summit on Offensive & Defensive AI for CISOs and Security Architects.
+- [AI-SEC Global Summit 2027](https://buildtekevents.com/aisecsummit.html) - Feb 12, 2027 | 100% Virtual Executive Summit on Offensive & Defensive AI for CISOs and Security Architects.
 ```

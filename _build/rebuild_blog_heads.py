@@ -13,9 +13,9 @@ def head_for(a, prev, nxt):
     graph = [
       {"@type":"Organization","@id":f"{SITE}/#organization","name":ORG,"url":SITE,
        "logo":{"@type":"ImageObject","url":f"{SITE}/assets/opt/logo.jpg","width":600,"height":245},
-       "email":"registers@buildtek.in",
+       "email":"registers@buildtekevents.com",
        "contactPoint":[{"@type":"ContactPoint","telephone":"+91-9226348550",
-                        "email":"registers@buildtek.in","contactType":"customer support",
+                        "email":"registers@buildtekevents.com","contactType":"customer support",
                         "areaServed":["IN","AE"],"availableLanguage":"en"}],
        "sameAs":["https://www.linkedin.com/company/build-tek-events/",
                  "https://x.com/BuildTekEvents",

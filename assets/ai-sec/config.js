@@ -20,11 +20,11 @@ window.AI_SEC_CONFIG = {
         timeDisplayET: "08:00 AM – 02:05 PM ET",
         durationHours: 6,
         format: "100% Virtual / Global Live Stream & Replay",
-        locationUrl: "https://buildtek.in/aisecsummit.html",
+        locationUrl: "https://buildtekevents.com/aisecsummit.html",
         organizerName: "Build Tek Events",
-        organizerUrl: "https://buildtek.in/",
-        contactEmail: "info@buildtek.in",
-        partnersEmail: "partners@buildtek.in", // [TO BE CONFIRMED: Dedicated partners email or info@buildtek.in]
+        organizerUrl: "https://buildtekevents.com/",
+        contactEmail: "info@buildtekevents.com",
+        partnersEmail: "partners@buildtekevents.com", // [TO BE CONFIRMED: Dedicated partners email or info@buildtekevents.com]
         whatsappNumber: "+91 9226348550",
         whatsappLink: "https://wa.me/919226348550?text=Hi%20BuildTek!%20I'm%20inquiring%20about%20the%20AI-Sec%20Global%20Summit%202027.",
         linkedinUrl: "https://www.linkedin.com/company/build-tek-events/"

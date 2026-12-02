@@ -171,7 +171,7 @@ def check_robots():
     else:
         print("✓ All 13 target AI and search engine crawlers are explicitly configured.")
 
-    if 'Sitemap: https://buildtek.in/sitemap.xml' in content:
+    if 'Sitemap: https://buildtekevents.com/sitemap.xml' in content:
         print("✓ Sitemap directive present and matches canonical location.")
     else:
         print("HIGH: Missing or incorrect Sitemap directive in robots.txt.")

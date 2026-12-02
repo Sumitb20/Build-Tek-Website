@@ -1,6 +1,6 @@
 # BuildTek Events — Official Website Repository
 
-**Website:** [buildtek.in](https://buildtek.in) · [www.buildtek.in](https://www.buildtek.in)  
+**Website:** [buildtekevents.com](https://buildtekevents.com) · [www.buildtekevents.com](https://www.buildtekevents.com)  
 **Hosting:** AWS Amplify (`ap-southeast-2`) & AWS CloudFront CDN  
 **Domain Registrar:** GoDaddy (`ns01.domaincontrol.com`, `ns02.domaincontrol.com`)  
 **Headquarters:** Pune & Mumbai, India  

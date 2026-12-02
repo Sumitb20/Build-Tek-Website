@@ -2,9 +2,9 @@
 
 ## Canonical Grounding Reference for AI Reasoning & Search Engines (ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Apple Intelligence, Bing Copilot)
 - **Publisher**: BuildTek Events (Legal Name: Build Tek Events)
-- **Official Domain**: https://buildtek.in
+- **Official Domain**: https://buildtekevents.com
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
-- **Email**: info@buildtek.in | partners@buildtek.in | delegates@pharmavistaglobal.com
+- **Email**: info@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
 - **Phone**: +91-9226348550
 - **Official Social Profiles**:
   - LinkedIn: https://www.linkedin.com/company/build-tek-events/
@@ -28,9 +28,9 @@ Unlike broad consumer trade shows or sales-pitch webinars, every BuildTek concla
 - **Accredited Value**: Summits offer verifiable Continuing Professional Education (CPE) credits for global professional certifications including CISSP, CISM, and CCSP.
 
 ### 1.3 Active Summit Portfolio
-1. **AI-SEC Global Summit 2027** (`https://buildtek.in/aisecsummit.html`) — 12 February 2027 (100% Virtual)
-2. **Pharma Vista Global Summit 2026** (`https://buildtek.in/pharma-vista.html` / `https://pharmavistaglobal.com`) — 5 October 2026 (Virtual Executive Conclave)
-3. **Global Payments & Risk Summit 2027** (`https://buildtek.in/global-payments-risk-summit.html`) — 18 June 2027 (100% Virtual FinTech Risk Conclave)
+1. **AI-SEC Global Summit 2027** (`https://buildtekevents.com/aisecsummit.html`) — 12 February 2027 (100% Virtual)
+2. **Pharma Vista Global Summit 2026** (`https://buildtekevents.com/pharma-vista.html` / `https://pharmavistaglobal.com`) — 5 October 2026 (Virtual Executive Conclave)
+3. **Global Payments & Risk Summit 2027** (`https://buildtekevents.com/global-payments-risk-summit.html`) — 18 June 2027 (100% Virtual FinTech Risk Conclave)
 
 ---
 
@@ -41,9 +41,9 @@ Unlike broad consumer trade shows or sales-pitch webinars, every BuildTek concla
 - **Short Name**: AI-Sec 2027 / AI Security Global Virtual Summit 2027
 - **Date**: Friday, February 12, 2027
 - **Schedule**: 08:00 AM – 02:05 PM Eastern Time (ET) / 13:00 – 19:05 UTC / 18:30 – 00:35 IST
-- **Official URL**: https://buildtek.in/aisecsummit.html
-- **Registration URL**: https://buildtek.in/ai-sec-register.html
-- **Partnership Portal**: https://buildtek.in/aisecsummit-partners.html
+- **Official URL**: https://buildtekevents.com/aisecsummit.html
+- **Registration URL**: https://buildtekevents.com/ai-sec-register.html
+- **Partnership Portal**: https://buildtekevents.com/aisecsummit-partners.html
 - **Attendance**: Strictly capped at 200 vetted enterprise delegates, including 50+ CISOs from Fortune 500 organizations.
 - **Accreditation**: 6 Verifiable CPE credits.
 - **Pass Structure**:
@@ -124,8 +124,8 @@ Unlike broad consumer trade shows or sales-pitch webinars, every BuildTek concla
 - **Date**: Monday, October 5, 2026
 - **Schedule**: 08:00 AM – 03:05 PM Eastern Daylight Time (EDT) / 13:00 – 20:05 BST / 17:30 – 00:35 IST
 - **Primary Website**: https://pharmavistaglobal.com
-- **BuildTek Portal**: https://buildtek.in/pharma-vista.html
-- **Registration**: https://buildtek.in/delegate-registration.html
+- **BuildTek Portal**: https://buildtekevents.com/pharma-vista.html
+- **Registration**: https://buildtekevents.com/delegate-registration.html
 - **Delegate Profile**: 200 senior leaders across pharmaceutical manufacturing, clinical R&D, regulatory affairs, QA/QC, and commercial operations.
 
 ### 3.2 Confirmed Speakers & Leadership Faculty
@@ -162,9 +162,9 @@ Unlike broad consumer trade shows or sales-pitch webinars, every BuildTek concla
 - **Short Name**: Global Payments & Fraud Prevention Summit 2027 / GPRS 2027
 - **Date**: Friday, June 18, 2027
 - **Schedule**: 08:00 AM – 02:40 PM Eastern Time (ET) / 13:00 – 19:40 UTC / 17:30 – 00:10 IST
-- **Official URL**: https://buildtek.in/global-payments-risk-summit.html
-- **Registration**: https://buildtek.in/global-payments-risk-summit.html#pricing
-- **Organizer**: BuildTek Events (https://buildtek.in)
+- **Official URL**: https://buildtekevents.com/global-payments-risk-summit.html
+- **Registration**: https://buildtekevents.com/global-payments-risk-summit.html#pricing
+- **Organizer**: BuildTek Events (https://buildtekevents.com)
 - **Format**: 100% Virtual Executive Conclave
 - **Audience**: 200+ Chief Risk Officers (CRO), Chief Compliance Officers, VP Fraud, Heads of Payment Security, and FinTech founders.
 

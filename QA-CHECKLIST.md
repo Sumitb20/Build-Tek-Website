@@ -64,7 +64,7 @@ Use this QA checklist to verify the landing page, partner portal, and registrati
 - [ ] **Threat Matrix Modal:**
   - Click "DOWNLOAD EXECUTIVE SUMMARY (FREE)". Verify `#threat-matrix-modal` opens with blurred backdrop.
   - Test closing modal via "✕" button, clicking outside the modal box, and pressing the `ESC` key.
-  - Submit email and organization → Verify success message appears and form routes to `info@buildtek.in`.
+  - Submit email and organization → Verify success message appears and form routes to `info@buildtekevents.com`.
 
 ---
 

@@ -1,6 +1,6 @@
 # ==============================================================================
 # BuildTek Events — robots.txt
-# Official Domain: https://buildtek.in
+# Official Domain: https://buildtekevents.com
 # Crawler Access, Generative Engine & AI Agent Directives
 # ==============================================================================
 
@@ -58,4 +58,4 @@ User-agent: CCBot
 Allow: /
 
 # --- XML Sitemap Reference ---
-Sitemap: https://buildtek.in/sitemap.xml
+Sitemap: https://buildtekevents.com/sitemap.xml

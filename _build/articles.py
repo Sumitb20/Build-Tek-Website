@@ -1,7 +1,7 @@
 # Single source of truth for BuildTek article metadata.
 # Used by rebuild_blog_heads.py, make_og.py and build_blog_index.py.
 
-SITE = "https://buildtek.in"
+SITE = "https://buildtekevents.com"
 ORG = "BuildTek Events"
 PUBLISHED = "2026-08-17"          # real authoring date of the pharma set
 AISEC_PUBLISHED = "2026-08-30"    # AI-Sec set, written today

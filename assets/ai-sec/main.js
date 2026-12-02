@@ -304,8 +304,8 @@
         // 05 — ADD TO CALENDAR CONTROL (TASK 4.4)
         // ==========================================================================
         const calTitle = encodeURIComponent("AI-Sec Global Summit 2027");
-        const calDesc = encodeURIComponent("AI-Sec Global Summit 2027 — Premier virtual summit for CISOs and security architects examining adversarial AI exploitation, LLM red teaming, and autonomous SOC defense.\n\nVirtual Summit Portal: https://buildtek.in/aisecsummit.html\nAccess Credentials: Sent upon registration verification.");
-        const calLoc = encodeURIComponent("Virtual Global Broadcast (https://buildtek.in/aisecsummit.html)");
+        const calDesc = encodeURIComponent("AI-Sec Global Summit 2027 — Premier virtual summit for CISOs and security architects examining adversarial AI exploitation, LLM red teaming, and autonomous SOC defense.\n\nVirtual Summit Portal: https://buildtekevents.com/aisecsummit.html\nAccess Credentials: Sent upon registration verification.");
+        const calLoc = encodeURIComponent("Virtual Global Broadcast (https://buildtekevents.com/aisecsummit.html)");
         
         // 2027-02-12 13:00:00 UTC to 2027-02-12 19:05:00 UTC
         const calStartISO = "20270212T130000Z";
@@ -344,13 +344,13 @@
                     'CALSCALE:GREGORIAN',
                     'METHOD:PUBLISH',
                     'BEGIN:VEVENT',
-                    'UID:aisec2027-' + Date.now() + '@buildtek.in',
+                    'UID:aisec2027-' + Date.now() + '@buildtekevents.com',
                     'DTSTAMP:' + calStartISO,
                     'DTSTART:' + calStartISO,
                     'DTEND:' + calEndISO,
                     'SUMMARY:AI-Sec Global Summit 2027',
-                    'DESCRIPTION:Premier virtual summit for CISOs and cybersecurity leaders examining adversarial AI, prompt injection defenses, LLM firewalls, and model governance.\\n\\nPortal: https://buildtek.in/aisecsummit.html',
-                    'LOCATION:Virtual Global Broadcast (https://buildtek.in/aisecsummit.html)',
+                    'DESCRIPTION:Premier virtual summit for CISOs and cybersecurity leaders examining adversarial AI, prompt injection defenses, LLM firewalls, and model governance.\\n\\nPortal: https://buildtekevents.com/aisecsummit.html',
+                    'LOCATION:Virtual Global Broadcast (https://buildtekevents.com/aisecsummit.html)',
                     'STATUS:CONFIRMED',
                     'END:VEVENT',
                     'END:VCALENDAR'
