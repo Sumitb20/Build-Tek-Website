@@ -92,6 +92,12 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    @supports (-webkit-touch-callout: none) {
+      body { background-attachment: scroll !important; }
+    }
+    @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+      body { background-attachment: scroll !important; }
+    }
 
     /* Scrollbar Customization */
     ::-webkit-scrollbar {
@@ -1515,6 +1521,6 @@
       }
     });
   </script>
-  <script src="/assets/js/bioseedin-partner-popup.js" defer></script>
+  <script src="/assets/js/bioseedin-partner-popup.js?v=20261207" defer></script>
 </body>
 </html>

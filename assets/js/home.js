@@ -148,8 +148,10 @@ document.querySelectorAll('.l-tab').forEach(function(tab){
 })();
 
 /* painted scene */
+var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 960);
 function paint(){
-  var w=1600,h=900,c=document.createElement('canvas');
+  var isLightScene=isTouchDevice||reduce;
+  var w=isLightScene?720:1600,h=isLightScene?405:900,c=document.createElement('canvas');
   c.width=w;c.height=h;
   var x=c.getContext('2d'),i,g;
 
@@ -159,38 +161,41 @@ function paint(){
   x.fillStyle=g;x.fillRect(0,0,w,h);
 
   // Radiant Gold & Violet celestial aura / solar core
-  g=x.createRadialGradient(1160,180,0,1160,180,680);
+  g=x.createRadialGradient(w*.725,h*.2,0,w*.725,h*.2,w*.425);
   g.addColorStop(0,'rgba(255,230,160,.55)');
   g.addColorStop(.25,'rgba(232,185,90,.32)');
   g.addColorStop(.55,'rgba(139,92,246,.18)');
   g.addColorStop(1,'rgba(59,130,246,0)');
   x.fillStyle=g;x.fillRect(0,0,w,h);
 
-  // Soft radiant light beams
-  x.filter='blur(16px)';
-  for(i=0;i<9;i++){
-    x.fillStyle='rgba(232,215,255,.05)';
-    x.beginPath();
-    x.moveTo(1160,180);
-    x.lineTo(i*210-200,h);
-    x.lineTo(i*210-20,h);
-    x.fill();
+  // Soft radiant light beams (skip CPU blur on mobile/touch)
+  if(!isLightScene && 'filter' in x){
+    x.filter='blur(16px)';
+    for(i=0;i<9;i++){
+      x.fillStyle='rgba(232,215,255,.05)';
+      x.beginPath();
+      x.moveTo(w*.725,h*.2);
+      x.lineTo(i*210-200,h);
+      x.lineTo(i*210-20,h);
+      x.fill();
+    }
+    x.filter='none';
   }
-  x.filter='none';
 
   // 5 Majestic Harmonic Silk Wave Layers (Blue, Violet, Purple, Silver, Gold rim highlights)
+  var ampScale=isLightScene?.45:1, step=isLightScene?16:8;
   var waves=[
-    [.50, 85, '#1e40af', '#6d28d9', 'rgba(226,232,240,.4)'],
-    [.58, 105, '#2563eb', '#7c3aed', 'rgba(192,160,255,.35)'],
-    [.66, 125, '#7c3aed', '#9333ea', 'rgba(232,199,102,.35)'],
-    [.77, 145, '#1e1b4b', '#4c1d95', 'rgba(245,158,11,.45)'],
-    [.92, 165, '#0d0822', '#050310', 'rgba(248,250,252,.3)']
+    [.50, 85*ampScale, '#1e40af', '#6d28d9', 'rgba(226,232,240,.35)'],
+    [.58, 105*ampScale, '#2563eb', '#7c3aed', 'rgba(192,160,255,.3)'],
+    [.66, 125*ampScale, '#7c3aed', '#9333ea', 'rgba(232,199,102,.3)'],
+    [.77, 145*ampScale, '#1e1b4b', '#4c1d95', 'rgba(245,158,11,.38)'],
+    [.92, 165*ampScale, '#0d0822', '#050310', 'rgba(248,250,252,.25)']
   ];
 
   waves.forEach(function(l, k){
     x.beginPath();
     x.moveTo(0, h);
-    for(var p=0; p<=w; p+=8){
+    for(var p=0; p<=w; p+=step){
       x.lineTo(p, l[0]*h - l[1]*(Math.sin(p*.004 + k*3)*.5 + Math.sin(p*.011 + k*7)*.3 + Math.sin(p*.027 + k*2)*.2));
     }
     x.lineTo(w, h);
@@ -201,23 +206,33 @@ function paint(){
     x.fillStyle=g;
     x.fill();
 
-    // Wave crest luminous glow
-    x.filter='blur(26px)';
-    x.fillStyle=l[4];
-    x.fillRect(-50, l[0]*h - 32, w+100, 85);
-    x.filter='none';
+    if(!isLightScene && 'filter' in x){
+      x.filter='blur(26px)';
+      x.fillStyle=l[4];
+      x.fillRect(-50, l[0]*h - 32, w+100, 85);
+      x.filter='none';
+    } else {
+      g=x.createLinearGradient(0, l[0]*h-24, 0, l[0]*h+24);
+      g.addColorStop(0,'transparent');g.addColorStop(.5,l[4]);g.addColorStop(1,'transparent');
+      x.fillStyle=g;x.fillRect(0, l[0]*h-24, w, 48);
+    }
   });
 
-  return c.toDataURL('image/jpeg', .92);
+  return c.toDataURL('image/jpeg', isLightScene?.8:.92);
 }
 var url=paint();root.style.setProperty('--paint','url('+url+')');
 /* Hero particle constellations */
 (function(){
   var c=document.getElementById('hero-particles');if(!c)return;
-  var ctx=c.getContext('2d'),w,h,pts=[];
-  function sz(){w=c.width=c.offsetWidth||innerWidth;h=c.height=c.offsetHeight||innerHeight;init()}
+  var ctx=c.getContext('2d'),w,h,pts=[],lastW=0,ptVisible=true,ptRaf=null,lastFrame=0;
+  function sz(force){
+    var nw=c.offsetWidth||innerWidth;
+    if(!force && isTouchDevice && nw===lastW)return;
+    lastW=nw;w=c.width=nw;h=c.height=c.offsetHeight||innerHeight;init();
+  }
   function init(){
-    pts=[];var count=Math.min(32,Math.floor((w*h)/35000));
+    pts=[];var maxPts=isTouchDevice?14:32;
+    var count=Math.min(maxPts,Math.floor((w*h)/(isTouchDevice?42000:35000)));
     for(var i=0;i<count;i++){
       pts.push({
         x:Math.random()*w,y:Math.random()*h,
@@ -228,8 +243,12 @@ var url=paint();root.style.setProperty('--paint','url('+url+')');
       });
     }
   }
-  function loop(){
-    if(!c||!ctx)return;ctx.clearRect(0,0,w,h);
+  function loop(now){
+    if(hid||!ptVisible||document.hidden||reduce){ptRaf=null;return;}
+    ptRaf=requestAnimationFrame(loop);
+    if(isTouchDevice && now-lastFrame<33)return;
+    lastFrame=now;
+    ctx.clearRect(0,0,w,h);
     for(var i=0;i<pts.length;i++){
       var p=pts[i];p.x+=p.vx;p.y+=p.vy;
       if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
@@ -243,9 +262,18 @@ var url=paint();root.style.setProperty('--paint','url('+url+')');
         }
       }
     }
-    requestAnimationFrame(loop);
   }
-  window.addEventListener('resize',sz);sz();requestAnimationFrame(loop);
+  function startPt(){if(!ptRaf&&!hid&&ptVisible&&!document.hidden&&!reduce)ptRaf=requestAnimationFrame(loop);}
+  if('IntersectionObserver' in window){
+    var heroEl=document.getElementById('hero')||c;
+    new IntersectionObserver(function(entries){
+      ptVisible=entries[0].isIntersecting;
+      if(ptVisible)startPt();
+    },{threshold:0.01}).observe(heroEl);
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)startPt();});
+  window.addEventListener('resize',function(){sz(false);});
+  sz(true);startPt();
 })();
 
 
@@ -291,9 +319,17 @@ if(gl){
   var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
   var uR=gl.getUniformLocation(pr,'R'),uM=gl.getUniformLocation(pr,'M'),uT=gl.getUniformLocation(pr,'T');
-  function rs(){cv.width=Math.round(innerWidth*.55);cv.height=Math.round(innerHeight*.55);gl.viewport(0,0,cv.width,cv.height)}rs();addEventListener('resize',rs);
+  var bgLastW=0;
+  function rs(force){
+    if(!force && isTouchDevice && innerWidth===bgLastW)return;
+    bgLastW=innerWidth;
+    var scale=isTouchDevice?.35:.55;
+    cv.width=Math.round(innerWidth*scale);cv.height=Math.round(innerHeight*scale);
+    gl.viewport(0,0,cv.width,cv.height);
+  }
+  rs(true);addEventListener('resize',function(){rs(false);});
   var bgVisible = true;
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !isTouchDevice) {
     var trackEl = document.getElementById('track') || document.getElementById('hero');
     if (trackEl) {
       new IntersectionObserver(function(entries){
@@ -312,13 +348,19 @@ if(gl){
     }
   });
 
-  (function f(t){
-    requestAnimationFrame(f);
-    if(hid || !bgVisible || document.hidden)return;
-    mx0+=(mx/innerWidth-mx0)*.04;my0+=((1-my/innerHeight)-my0)*.04;
-    gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx0,my0);gl.uniform1f(uT,t*.001);
+  if (isTouchDevice) {
+    // Render one clean high-quality static frame on mobile/touch to eliminate continuous FBM GPU drain while scrolling
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx0,my0);gl.uniform1f(uT,1.2);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  })(0);
+  } else {
+    (function f(t){
+      requestAnimationFrame(f);
+      if(hid || !bgVisible || document.hidden)return;
+      mx0+=(mx/innerWidth-mx0)*.04;my0+=((1-my/innerHeight)-my0)*.04;
+      gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx0,my0);gl.uniform1f(uT,t*.001);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    })(0);
+  }
 }else if(cv) cv.style.background='radial-gradient(ellipse at 50% 25%, #23124d 0%, #110e35 40%, #08061f 70%, #03020c 100%)';
 /* scroll */
 gsap.registerPlugin(ScrollTrigger);
@@ -386,17 +428,34 @@ if (nToggle && mNav) {
   });
 }
 
+var secOffsets = [];
+function computeSectionOffsets(){
+  secOffsets = sections.map(function(id){
+    var el = document.querySelector(id);
+    return { id: id, top: el ? el.offsetTop : -1 };
+  });
+}
+window.addEventListener('load', computeSectionOffsets);
+window.addEventListener('resize', computeSectionOffsets);
+computeSectionOffsets();
+
+var navScrollTicking = false;
 window.addEventListener('scroll', function(){
-  var pos = window.scrollY + 200;
-  for (var i = sections.length - 1; i >= 0; i--) {
-    var el = document.querySelector(sections[i]);
-    if (el && el.offsetTop <= pos) {
-      navLinks.forEach(function(l){
-        l.classList.toggle('active', l.getAttribute('href') === sections[i]);
-      });
-      break;
+  if (navScrollTicking) return;
+  navScrollTicking = true;
+  requestAnimationFrame(function(){
+    navScrollTicking = false;
+    var pos = window.scrollY + 200;
+    for (var i = secOffsets.length - 1; i >= 0; i--) {
+      if (secOffsets[i].top >= 0 && secOffsets[i].top <= pos) {
+        var activeId = secOffsets[i].id;
+        navLinks.forEach(function(l){
+          l.classList.toggle('active', l.getAttribute('href') === activeId);
+        });
+        break;
+      }
     }
-  }
+  });
 }, { passive: true });
 
 

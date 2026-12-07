@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/ai-sec.css">
+    <link rel="stylesheet" href="assets/css/ai-sec.css?v=20261207">
 
     <!-- GA4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HJL88YELRT"></script>
@@ -52,6 +52,12 @@
         padding: 0;
         min-height: 100vh;
         overflow-x: hidden;
+      }
+      @supports (-webkit-touch-callout: none) {
+        html, body, body.cyber-event-body, body.partner-page-body { background-attachment: scroll !important; }
+      }
+      @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+        html, body, body.cyber-event-body, body.partner-page-body { background-attachment: scroll !important; }
       }
       .partner-page-body {
         background-color: #060b14;
@@ -430,7 +436,7 @@
 
     <!-- SCRIPTS -->
     <script src="./assets/ai-sec/config.js"></script>
-    <script src="./assets/ai-sec/main.js?v=20261125-2"></script>
+    <script src="./assets/ai-sec/main.js?v=20261207"></script>
     <script>
         document.getElementById('partnerYear').textContent = new Date().getFullYear();
 
@@ -446,7 +452,7 @@
             }
         }
     </script>
-  <script src="/assets/js/bioseedin-partner-popup.js" defer></script>
+  <script src="/assets/js/bioseedin-partner-popup.js?v=20261207" defer></script>
 </body>
 </html>
 

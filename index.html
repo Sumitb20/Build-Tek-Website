@@ -401,9 +401,9 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;background:linear-
 .hero-video-toggle svg{width:12px;height:12px;flex-shrink:0;color:var(--acc)}
 .hero-logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 .hero-logo-wrap::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130%;height:130%;background:radial-gradient(ellipse at center,rgba(139,92,246,.24) 0%,rgba(59,130,246,.12) 40%,rgba(245,158,11,.06) 60%,transparent 75%);pointer-events:none;z-index:-1;filter:blur(24px);border-radius:50%}
-.hero-logo-img{width:min(285px,58vw);max-width:310px;height:auto;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.95)) drop-shadow(0 0 32px rgba(139,92,246,.4)) drop-shadow(0 0 18px rgba(245,158,11,.25));animation:logoBreathe 6s ease-in-out infinite alternate;transition:transform .4s ease,filter .4s ease}
-.hero-logo-img:hover{transform:scale(1.04);filter:drop-shadow(0 16px 36px rgba(0,0,0,1)) drop-shadow(0 0 42px rgba(139,92,246,.55)) drop-shadow(0 0 24px rgba(245,158,11,.4))}
-@keyframes logoBreathe{0%{filter:drop-shadow(0 12px 28px rgba(0,0,0,.95)) drop-shadow(0 0 26px rgba(139,92,246,.32)) drop-shadow(0 0 14px rgba(245,158,11,.2));transform:translateY(0)}100%{filter:drop-shadow(0 16px 34px rgba(0,0,0,1)) drop-shadow(0 0 44px rgba(139,92,246,.48)) drop-shadow(0 0 22px rgba(245,158,11,.32));transform:translateY(-3px)}}
+.hero-logo-img{width:min(285px,58vw);max-width:310px;height:auto;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.95)) drop-shadow(0 0 28px rgba(139,92,246,.38)) drop-shadow(0 0 16px rgba(245,158,11,.24));animation:logoBreathe 6s ease-in-out infinite alternate;transition:transform .4s ease}
+.hero-logo-img:hover{transform:scale(1.04)}
+@keyframes logoBreathe{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-3px,0)}}
 .hero-headline{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.5vw,64px);line-height:1.08;letter-spacing:-.025em;color:#FFF;text-shadow:0 4px 30px rgba(0,0,0,.9);margin:0}
 .hero-headline .accent-shape span{font-family:var(--serif);font-weight:400;font-style:italic;background:linear-gradient(135deg,#FFFFFF 0%,#C4B5FD 30%,#FBBF24 75%,#D4AF37 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:0 0 30px rgba(245,158,11,.35),0 0 45px rgba(139,92,246,.3)}
 .hero-sub{font-size:clamp(14px,1.15vw,17px);line-height:1.65;color:rgba(226,232,240,.9);max-width:58ch;margin:0 auto;text-shadow:0 2px 20px rgba(0,0,0,.95)}
@@ -607,6 +607,26 @@ footer{position:relative;z-index:5;padding:26px 6vw;font-size:10px;letter-spacin
   .logo-card{height:74px!important;padding:8px 10px!important}
   .logo-card svg{max-width:110px!important;max-height:28px!important}
   .l-tab{padding:6px 12px!important;font-size:10px!important}
+}
+
+/* ===== iOS / iPHONE SAFARI 60FPS SCROLL & GPU COMPOSITOR OPTIMIZATION ===== */
+@supports (-webkit-touch-callout: none) {
+  body{background-attachment:scroll!important}
+}
+@media (max-width:1024px),(hover:none) and (pointer:coarse){
+  body{background-attachment:scroll!important}
+  .grain,.og-grain,.og-rays,#scene i,.hero-logo-wrap::before,#og-bl1,#og-bl2,#og-refl{display:none!important;animation:none!important}
+  .m>span,#scene,.og-px{will-change:auto!important}
+  .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(13,9,32,.95)!important}
+  .bar nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,6,26,.98)!important}
+  .about-highlight-item,.stat-card,.contact-card,.past-art-seal,.partner-card-link,.logo-card,.hero-btn-secondary,.hero-video-toggle,#cookie-consent-banner{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    background-color:rgba(15,11,38,.92)!important;
+  }
+  .hero-logo-img,.brand-logo-img{filter:none!important;animation:none!important}
+  .art i,.art img.art-img{filter:none!important}
+  .stat-card,.logo-card,.partner-card-link,.contact-card{box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
 }
 
 </style>
@@ -862,8 +882,8 @@ footer{position:relative;z-index:5;padding:26px 6vw;font-size:10px;letter-spacin
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" defer></script>
-<script src="assets/js/home.js" defer></script>
-<script src="assets/js/orbit-globe.js" defer></script>
+<script src="assets/js/home.js?v=20261207" defer></script>
+<script src="assets/js/orbit-globe.js?v=20261207" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -905,6 +925,6 @@ footer{position:relative;z-index:5;padding:26px 6vw;font-size:10px;letter-spacin
     });
   })();
 </script>
-  <script src="/assets/js/bioseedin-partner-popup.js" defer></script>
+  <script src="/assets/js/bioseedin-partner-popup.js?v=20261207" defer></script>
 </body>
 </html>

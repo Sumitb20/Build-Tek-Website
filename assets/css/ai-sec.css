@@ -3290,3 +3290,63 @@ strong { color: var(--text-main); }
     flex-shrink: 0;
     margin-top: 2px;
 }
+
+/* ==========================================================================
+   27 — iOS / iPHONE SAFARI 60FPS PERFORMANCE OPTIMIZATION
+   ========================================================================== */
+@supports (-webkit-touch-callout: none) {
+    html, body, body.cyber-event-body, body.register-page-body, body.partner-page-body {
+        background-attachment: scroll !important;
+    }
+}
+
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+    html, body, body.cyber-event-body, body.register-page-body, body.partner-page-body {
+        background-attachment: scroll !important;
+    }
+    .marquee-brand-item,
+    .d-metric-box,
+    .company-logo-card,
+    .btn-cyber-secondary,
+    .hero-trust-strip,
+    .value-item,
+    .video-ctrl-btn,
+    .hero-badge,
+    .countdown-container,
+    .section-cta-bar,
+    .register-card,
+    .tz-calendar-bar,
+    .partner-spotlight-card,
+    .agenda-card,
+    #mobile-sticky-cta,
+    .ai-sec-side-popup {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .event-navbar {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background: rgba(4, 8, 16, 0.96) !important;
+    }
+    .d-metric-box,
+    .company-logo-card,
+    .value-item,
+    .countdown-container,
+    .section-cta-bar,
+    .partner-spotlight-card,
+    .agenda-card,
+    .register-card {
+        background: rgba(11, 18, 32, 0.94) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+    .marquee-track:hover .marquee-brand-item:not(:hover) {
+        opacity: 1 !important;
+        filter: none !important;
+    }
+    .hero-video-bg video {
+        filter: none !important;
+    }
+    .noise-overlay {
+        display: none !important;
+    }
+}

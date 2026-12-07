@@ -662,6 +662,9 @@
       }
     }
 
+    @supports (-webkit-touch-callout: none) {
+      body { background-attachment: scroll !important; }
+    }
     @media (max-width: 768px) {
       body {
         background-attachment: scroll !important; /* Smooth 60fps scrolling on iOS & Android */
@@ -1460,6 +1463,6 @@
       }
     });
   </script>
-  <script src="/assets/js/bioseedin-partner-popup.js" defer></script>
+  <script src="/assets/js/bioseedin-partner-popup.js?v=20261207" defer></script>
 </body>
 </html>

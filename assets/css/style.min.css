@@ -3710,3 +3710,17 @@ footer {
     display: none !important;
   }
 }
+@supports (-webkit-touch-callout: none) {
+  body { background-attachment: scroll !important; }
+}
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  body { background-attachment: scroll !important; }
+  .nav, header, .theme-card, .pillar-card, .hl-card, .aud-card, .speaker-card, .faq-item, .marquee-logo {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .marquee-track:hover .marquee-logo:not(:hover) {
+    opacity: 0.85 !important;
+    filter: none !important;
+  }
+}

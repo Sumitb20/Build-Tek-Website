@@ -14,9 +14,14 @@ const cv={sky:$g('sky'),plat:$g('plat'),back:$g('back'),front:$g('front'),bokeh:
 const ctx={};for(const k of ['sky','plat','back','front','bokeh','bl1','bl2','refl'])ctx[k]=cv[k].getContext('2d');
 
 let W,H,DPR,S,CX,CY,RG,PX,PY,PRX,PRY,HZ,GK=1.04,GLS=2;
+const isTouchPerf=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+let isCompact=innerWidth<768||(isTouchPerf&&innerWidth<=1024);
 function place(el,cx,cy,w,h){el.style.left=(cx-w/2)+'px';el.style.top=(cy-h/2)+'px';el.style.width=w+'px';el.style.height=h+'px';}
 function layout(){
-  W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,1.5);GLS=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  isCompact=W<768||(isTouchPerf&&W<=1024);
+  DPR=isCompact?1:Math.min(devicePixelRatio||1,1.5);
+  GLS=isCompact?1:Math.min(devicePixelRatio||1,2);
   const portrait=W<H*0.9;
   S=portrait?Math.min(W*0.88,H*0.46):Math.min(H*0.62,W*0.52,900);
   CX=W/2;CY=portrait?H*0.40:H*0.425;RG=S/2;
@@ -89,7 +94,7 @@ function drawSky(){
     q.globalCompositeOperation='source-atop';
     const fg=q.createLinearGradient(0,HZ-H*.5,0,HZ);fg.addColorStop(0,'rgba(90,40,170,0)');fg.addColorStop(1,`rgba(95,40,170,${L.fog})`);
     q.fillStyle=fg;q.fillRect(0,0,W,HZ);q.globalCompositeOperation='source-over';
-    cx.save();cx.globalAlpha=L.a;if(L.blur)cx.filter=`blur(${L.blur}px)`;cx.drawImage(lc,0,0,W,H);cx.restore();
+    cx.save();cx.globalAlpha=L.a;if(!isCompact&&L.blur&&'filter' in cx)cx.filter=`blur(${L.blur}px)`;cx.drawImage(lc,0,0,W,H);cx.restore();
   });
   // glow behind city
   let hg=x.createRadialGradient(CX,HZ,0,CX,HZ,W*.55);hg.addColorStop(0,'rgba(255,130,200,.22)');hg.addColorStop(.4,'rgba(160,70,255,.12)');hg.addColorStop(1,'rgba(120,40,220,0)');
@@ -101,7 +106,7 @@ function drawSky(){
   rq.globalCompositeOperation='destination-out';
   const rg=rq.createLinearGradient(0,HZ,0,HZ+(H-HZ)*.8);rg.addColorStop(0,'rgba(0,0,0,.35)');rg.addColorStop(1,'rgba(0,0,0,1)');
   rq.fillStyle=rg;rq.fillRect(0,HZ,W,H-HZ);rq.clearRect(0,0,W,HZ);
-  x.save();x.globalAlpha=.55;x.filter='blur(2.5px)';x.drawImage(rc,0,0,W,H);x.restore();
+  x.save();x.globalAlpha=.55;if(!isCompact&&'filter' in x)x.filter='blur(2.5px)';x.drawImage(rc,0,0,W,H);x.restore();
   // horizon glow line
   const hl=x.createLinearGradient(0,HZ-2,0,HZ+22);hl.addColorStop(0,'rgba(255,150,230,.0)');hl.addColorStop(.12,'rgba(255,150,230,.5)');hl.addColorStop(1,'rgba(160,70,255,0)');
   x.fillStyle=hl;x.fillRect(0,HZ-2,W,24);
@@ -442,18 +447,20 @@ void main(){
 let px_t=0,py_t=0,px_c=0,py_c=0;
 const wrap={sky:$g('pxSky'),plat:$g('pxPlat'),stage:$g('pxStage'),bokeh:$g('pxBokeh')};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let T=0,last=performance.now(),t0=last,frameN=0;
+let T=0,last=performance.now(),t0=last,frameN=0,lastDraw=0;
 let isPaused=false,isVisible=true,animId=null;
 
 function frame(now){
   if(isPaused||!isVisible){animId=null;return;}
+  if(isCompact && now-lastDraw<32){animId=requestAnimationFrame(frame);return;}
+  lastDraw=now;
   const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
   const ip=clamp((now-t0-400)/3200,0,1),intro=1-Math.pow(1-ip,3);
   spin+=dt*SPIN*(reduce?.3:1)*(1+(1-intro)*5);
   const M=mul(Rz(TZ),mul(Rx(TX),Ry(spin)));
   if(glr){
     glr.draw(M,T);
-    if((frameN&1)===0 && (W >= 768)){
+    if((frameN&1)===0 && !isCompact && (W >= 768)){
       for(const k of ['bl1','bl2','refl']){
         const c=cv[k],q=ctx[k];
         q.clearRect(0,0,c.width,c.height);
@@ -464,18 +471,20 @@ function frame(now){
     }
   }
   drawRings(T,intro);drawArcs(T,M,intro);drawPlat(T,intro);drawBokeh(dt,T,intro);
-  px_c+=(px_t-px_c)*.05;py_c+=(py_t-py_c)*.05;
-  if(wrap.sky)wrap.sky.style.transform=`translate(${-px_c*10}px,${-py_c*5}px)`;
-  if(wrap.plat)wrap.plat.style.transform=`translate(${-px_c*18}px,${-py_c*8}px)`;
-  if(wrap.stage)wrap.stage.style.transform=`translate(${-px_c*26}px,${-py_c*14}px)`;
-  if(wrap.bokeh)wrap.bokeh.style.transform=`translate(${px_c*44}px,${py_c*24}px)`;
+  if(!isCompact){
+    px_c+=(px_t-px_c)*.05;py_c+=(py_t-py_c)*.05;
+    if(wrap.sky)wrap.sky.style.transform=`translate(${-px_c*10}px,${-py_c*5}px)`;
+    if(wrap.plat)wrap.plat.style.transform=`translate(${-px_c*18}px,${-py_c*8}px)`;
+    if(wrap.stage)wrap.stage.style.transform=`translate(${-px_c*26}px,${-py_c*14}px)`;
+    if(wrap.bokeh)wrap.bokeh.style.transform=`translate(${px_c*44}px,${py_c*24}px)`;
+  }
   frameN++;
   animId=requestAnimationFrame(frame);
 }
 
 function startLoop(){
   if(!animId&&!isPaused&&isVisible){
-    last=performance.now();
+    last=performance.now();lastDraw=0;
     animId=requestAnimationFrame(frame);
   }
 }
@@ -485,7 +494,14 @@ function stopLoop(){
 
 try{glr=initGL();}catch(e){console.error(e);glr=null;}
 layout();
-window.addEventListener('resize',()=>{layout();});
+let lastLayoutW=innerWidth,resizeTimer=null;
+window.addEventListener('resize',()=>{
+  // Ignore iPhone Safari toolbar show/hide height changes during scroll
+  if(isTouchPerf && innerWidth===lastLayoutW)return;
+  lastLayoutW=innerWidth;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>layout(),150);
+});
 startLoop();
 
 /* Hero Globe Motion Toggle */

@@ -572,25 +572,48 @@
         }
 
         // ==========================================================================
-        // 10 — STICKY MOBILE CTA BAR (TASK 4.7)
+        // 10 — STICKY MOBILE CTA BAR (TASK 4.7) — ZERO SCROLL LAYOUT THRASHING
         // ==========================================================================
         const mobileStickyBar = document.getElementById('mobile-sticky-cta');
         const heroSection = document.querySelector('.event-hero');
         const footerSection = document.querySelector('.event-footer');
 
         if (mobileStickyBar && heroSection) {
-            window.addEventListener('scroll', () => {
-                const heroBottom = heroSection.getBoundingClientRect().bottom;
-                const footerTop = footerSection ? footerSection.getBoundingClientRect().top : Infinity;
-                const windowHeight = window.innerHeight;
-
-                // Show after hero is scrolled past, hide if footer comes into view
-                if (heroBottom < 0 && footerTop > windowHeight) {
+            let heroPast = false;
+            let footerVisible = false;
+            const updateStickyVisibility = () => {
+                if (heroPast && !footerVisible) {
                     mobileStickyBar.classList.add('visible');
                 } else {
                     mobileStickyBar.classList.remove('visible');
                 }
-            }, { passive: true });
+            };
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    heroPast = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+                    updateStickyVisibility();
+                }, { threshold: 0 }).observe(heroSection);
+                if (footerSection) {
+                    new IntersectionObserver((entries) => {
+                        footerVisible = entries[0].isIntersecting;
+                        updateStickyVisibility();
+                    }, { threshold: 0 }).observe(footerSection);
+                }
+            } else {
+                let stickyTick = false;
+                window.addEventListener('scroll', () => {
+                    if (stickyTick) return;
+                    stickyTick = true;
+                    requestAnimationFrame(() => {
+                        stickyTick = false;
+                        const heroBottom = heroSection.getBoundingClientRect().bottom;
+                        const footerTop = footerSection ? footerSection.getBoundingClientRect().top : Infinity;
+                        heroPast = heroBottom < 0;
+                        footerVisible = footerTop <= window.innerHeight;
+                        updateStickyVisibility();
+                    });
+                }, { passive: true });
+            }
         }
 
         // ==========================================================================
@@ -667,21 +690,33 @@
         // ==========================================================================
         let tracked50 = false;
         let tracked90 = false;
+        let depthTicking = false;
 
-        window.addEventListener('scroll', () => {
-            const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-            if (scrollTotal <= 0) return;
-            const scrollPct = (window.scrollY / scrollTotal) * 100;
+        function onDepthScroll() {
+            if (tracked50 && tracked90) {
+                window.removeEventListener('scroll', onDepthScroll);
+                return;
+            }
+            if (depthTicking) return;
+            depthTicking = true;
+            requestAnimationFrame(() => {
+                depthTicking = false;
+                const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+                if (scrollTotal <= 0) return;
+                const scrollPct = (window.scrollY / scrollTotal) * 100;
 
-            if (scrollPct >= 50 && !tracked50) {
-                tracked50 = true;
-                window.aiSecTrack('scroll_depth_50');
-            }
-            if (scrollPct >= 90 && !tracked90) {
-                tracked90 = true;
-                window.aiSecTrack('scroll_depth_90');
-            }
-        }, { passive: true });
+                if (scrollPct >= 50 && !tracked50) {
+                    tracked50 = true;
+                    window.aiSecTrack('scroll_depth_50');
+                }
+                if (scrollPct >= 90 && !tracked90) {
+                    tracked90 = true;
+                    window.aiSecTrack('scroll_depth_90');
+                    window.removeEventListener('scroll', onDepthScroll);
+                }
+            });
+        }
+        window.addEventListener('scroll', onDepthScroll, { passive: true });
 
         // ==========================================================================
         // 13 — OUTBOUND & CTA CLICKS TRACKING (TASK 6.4)
@@ -807,14 +842,18 @@
         const canvas = document.getElementById('cyber-bg-canvas');
         if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const ctx = canvas.getContext('2d');
-            let width, height;
+            const isMobilePerf = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 960);
+            let width, height, lastWidth = 0;
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
+            function resize(force) {
+                const nw = window.innerWidth;
+                if (!force && isMobilePerf && nw === lastWidth) return;
+                lastWidth = nw;
+                width = canvas.width = nw;
                 height = canvas.height = window.innerHeight;
             }
-            window.addEventListener('resize', resize);
-            resize();
+            window.addEventListener('resize', () => resize(false));
+            resize(true);
 
             class Particle {
                 constructor() { this.reset(); }
@@ -833,36 +872,40 @@
                     if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
                 }
                 draw() {
-                    ctx.save();
                     ctx.globalAlpha = this.alpha;
                     ctx.fillStyle = this.color;
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.restore();
                 }
             }
 
-            const particleList = Array.from({ length: 70 }, () => new Particle());
+            const particleCount = isMobilePerf ? 20 : 70;
+            const particleList = Array.from({ length: particleCount }, () => new Particle());
             let animId = null;
+            let lastFrameTime = 0;
 
-            function render() {
-                if (document.hidden) return;
-                ctx.clearRect(0, 0, width, height);
-                particleList.forEach(p => {
-                    p.update();
-                    p.draw();
-                });
+            function render(now) {
+                if (document.hidden) { animId = null; return; }
                 animId = requestAnimationFrame(render);
+                if (isMobilePerf && now && (now - lastFrameTime < 40)) return;
+                lastFrameTime = now || 0;
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particleList.length; i++) {
+                    particleList[i].update();
+                    particleList[i].draw();
+                }
+                ctx.globalAlpha = 1;
             }
-            render();
+            animId = requestAnimationFrame(render);
 
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden && animId) {
                     cancelAnimationFrame(animId);
                     animId = null;
                 } else if (!animId) {
-                    render();
+                    lastFrameTime = 0;
+                    animId = requestAnimationFrame(render);
                 }
             });
         }

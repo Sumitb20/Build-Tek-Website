@@ -1,5 +1,5 @@
 // BuildTek Events — Service Worker (PWA)
-const CACHE_NAME = 'buildtek-v1';
+const CACHE_NAME = 'buildtek-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',

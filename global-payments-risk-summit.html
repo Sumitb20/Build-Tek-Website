@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/ai-sec.css">
+    <link rel="stylesheet" href="./assets/css/ai-sec.css?v=20261207">
 
     <!-- Structured Data (JSON-LD) for Search Engines & AI Crawlers -->
     <script type="application/ld+json">
@@ -218,6 +218,12 @@
             padding: 1.25rem 1rem;
             text-align: center;
             backdrop-filter: blur(10px);
+        }
+        @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+            .fintech-fact-card, .event-nav {
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
         }
         .fintech-fact-val {
             display: block;
@@ -638,6 +644,6 @@
         </div>
     </footer>
 
-  <script src="/assets/js/bioseedin-partner-popup.js" defer></script>
+  <script src="/assets/js/bioseedin-partner-popup.js?v=20261207" defer></script>
 </body>
 </html>

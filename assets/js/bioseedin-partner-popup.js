@@ -163,6 +163,13 @@
         margin-bottom: 12px;
       }
     }
+    @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+      .bioseedin-card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background: rgba(9, 14, 28, 0.98) !important;
+      }
+    }
   `;
 
   function initPopup() {
