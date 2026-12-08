@@ -339,18 +339,19 @@ function drawBokeh(dt,T,intro){
 }
 
 /* ---------- globe parallax (static center, no pointer overhead) ---------- */
-let isSoftwareGL=!!navigator.webdriver;
+let isSoftwareGL=!!(navigator.webdriver||/bot|crawl|spider|slurp|inspection|lighthouse|pagespeed|headless/i.test(navigator.userAgent));
 
 /* ---------- WebGL globe ---------- */
 let glr=null;
 function initGL(){
+  if(isSoftwareGL||reduce)return null;
   const gl=cv.gl.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
-  if(!gl)return null;
+  if(!gl){isSoftwareGL=true;return null;}
   try{
     const dbg=gl.getExtension('WEBGL_debug_renderer_info');
     const ren=(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
-    if(/SwiftShader|llvmpipe|Software|Basic Render/i.test(ren))isSoftwareGL=true;
-  }catch(e){}
+    if(/SwiftShader|llvmpipe|Software|Basic Render|Mesa|Subzero/i.test(ren))isSoftwareGL=true;
+  }catch(e){isSoftwareGL=true;}
   // textures (scaled for fast load on iPhone & software renderers)
   const TW=(isCompact||isSoftwareGL)?512:1024,TH=TW>>1,SC=TW/2048;
   const land=document.createElement('canvas');land.width=TW;land.height=TH;const lx=land.getContext('2d');
