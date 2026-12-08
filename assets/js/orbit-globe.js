@@ -181,7 +181,7 @@ function drawPlat(T,intro){
   x.save();x.translate(PX,PY);x.scale(1,PRY/PRX);
   let g=x.createRadialGradient(0,0,0,0,0,PRX);g.addColorStop(0,`rgba(255,190,120,${.62*intro})`);g.addColorStop(.35,`rgba(255,120,70,${.32*intro})`);g.addColorStop(.7,`rgba(140,60,255,${.14*intro})`);g.addColorStop(1,'rgba(120,40,255,0)');
   x.fillStyle=g;x.beginPath();x.arc(0,0,PRX,0,TAU);x.fill();
-  const ring=(f,lw,col,blur,dash,off,alpha=1)=>{x.save();x.globalAlpha=alpha*intro;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=blur;x.setLineDash(dash||[]);x.lineDashOffset=off||0;x.beginPath();x.arc(0,0,PRX*f,0,TAU);x.stroke();x.restore();};
+  const ring=(f,lw,col,blur,dash,off,alpha=1)=>{x.save();x.globalAlpha=alpha*intro;x.strokeStyle=col;x.lineWidth=lw;if(!isCompact&&!isSoftwareGL&&blur){x.shadowColor=col;x.shadowBlur=blur;}x.setLineDash(dash||[]);x.lineDashOffset=off||0;x.beginPath();x.arc(0,0,PRX*f,0,TAU);x.stroke();x.restore();};
   ring(1,3,'rgba(255,170,90,1)',20,null,0,1);
   ring(.985,6,'rgba(255,130,60,.35)',0,null,0,.5);
   ring(.9,1.4,'rgba(255,214,160,.9)',8,[1.5,11],-T*26,.9);
@@ -191,7 +191,7 @@ function drawPlat(T,intro){
   ring(.34,1.1,'rgba(180,120,255,.9)',8,[3,6],T*20,.8);
   ring(.2,1.4,'rgba(255,240,220,.95)',12,null,0,.8);
   // sweeping arcs
-  for(let k=0;k<3;k++){const a0=T*(.7+k*.25)+k*2.1;x.save();x.globalAlpha=.9*intro;x.lineCap='round';x.strokeStyle=k?'rgba(224,90,255,.9)':'rgba(255,190,110,.95)';x.lineWidth=3.5-k*.8;x.shadowColor=x.strokeStyle;x.shadowBlur=18;x.beginPath();x.arc(0,0,PRX*(.92-k*.17),a0,a0+.9-k*.2);x.stroke();x.restore();}
+  for(let k=0;k<3;k++){const a0=T*(.7+k*.25)+k*2.1;x.save();x.globalAlpha=.9*intro;x.lineCap='round';x.strokeStyle=k?'rgba(224,90,255,.9)':'rgba(255,190,110,.95)';x.lineWidth=3.5-k*.8;if(!isCompact&&!isSoftwareGL){x.shadowColor=x.strokeStyle;x.shadowBlur=18;}x.beginPath();x.arc(0,0,PRX*(.92-k*.17),a0,a0+.9-k*.2);x.stroke();x.restore();}
   x.restore();
   // beams
   for(const b of beams){
@@ -339,32 +339,42 @@ function drawBokeh(dt,T,intro){
 }
 
 /* ---------- globe parallax (static center, no pointer overhead) ---------- */
-
+let isSoftwareGL=!!navigator.webdriver;
 
 /* ---------- WebGL globe ---------- */
 let glr=null;
 function initGL(){
   const gl=cv.gl.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
   if(!gl)return null;
-  // textures
-  const land=document.createElement('canvas');land.width=2048;land.height=1024;const lx=land.getContext('2d');
-  lx.fillStyle='#000';lx.fillRect(0,0,2048,1024);const path=new Path2D(LAND_PATH);lx.fillStyle='#fff';lx.fill(path,'evenodd');
-  // remove antarctica heavy fill to keep clean
-  lx.fillStyle='#000';lx.fillRect(0,Math.round(1024*(1-(-60+90)/180)),2048,1024);
-  const fat=document.createElement('canvas');fat.width=2048;fat.height=1024;const fx=fat.getContext('2d');fx.fillStyle='#000';fx.fillRect(0,0,2048,1024);fx.fillStyle='#fff';fx.fill(path,'evenodd');fx.strokeStyle='#fff';fx.lineWidth=5;fx.stroke(path);
-  fx.fillStyle='#000';fx.fillRect(0,Math.round(1024*(1-(-60+90)/180)),2048,1024);
-  const data=lx.getImageData(0,0,2048,1024).data;
-  const lights=document.createElement('canvas');lights.width=2048;lights.height=1024;const x=lights.getContext('2d');
-  x.fillStyle='#000';x.fillRect(0,0,2048,1024);x.globalCompositeOperation='lighter';
+  try{
+    const dbg=gl.getExtension('WEBGL_debug_renderer_info');
+    const ren=(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
+    if(/SwiftShader|llvmpipe|Software|Basic Render/i.test(ren))isSoftwareGL=true;
+  }catch(e){}
+  // textures (scaled for fast load on iPhone & software renderers)
+  const TW=(isCompact||isSoftwareGL)?512:1024,TH=TW>>1,SC=TW/2048;
+  const land=document.createElement('canvas');land.width=TW;land.height=TH;const lx=land.getContext('2d');
+  lx.fillStyle='#000';lx.fillRect(0,0,TW,TH);const path=new Path2D(LAND_PATH);
+  lx.save();lx.scale(SC,SC);lx.fillStyle='#fff';lx.fill(path,'evenodd');lx.restore();
+  lx.fillStyle='#000';lx.fillRect(0,Math.round(TH*(1-(-60+90)/180)),TW,TH);
+  const fat=document.createElement('canvas');fat.width=TW;fat.height=TH;const fx=fat.getContext('2d');
+  fx.fillStyle='#000';fx.fillRect(0,0,TW,TH);
+  fx.save();fx.scale(SC,SC);fx.fillStyle='#fff';fx.fill(path,'evenodd');fx.strokeStyle='#fff';fx.lineWidth=5/Math.max(SC,0.25)*0.5;fx.stroke(path);fx.restore();
+  fx.fillStyle='#000';fx.fillRect(0,Math.round(TH*(1-(-60+90)/180)),TW,TH);
+  const data=lx.getImageData(0,0,TW,TH).data;
+  const lights=document.createElement('canvas');lights.width=TW;lights.height=TH;const x=lights.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,TW,TH);x.globalCompositeOperation='lighter';
   const R=rng(77),gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=R();return(u-2)/.58};
   // rural scatter
-  for(let i=0,n=0;i<140000&&n<52000;i++){const px=R()*2048|0,py=(R()*1024)|0;if(data[(py*2048+px)*4]>128){n++;x.fillStyle=`rgba(255,255,255,${.05+R()*.14})`;x.fillRect(px,py,1.2,1.2);}}
+  const maxRural=(isCompact||isSoftwareGL)?3500:14000,maxIters=maxRural*3;
+  for(let i=0,n=0;i<maxIters&&n<maxRural;i++){const px=R()*TW|0,py=(R()*TH)|0;if(data[(py*TW+px)*4]>128){n++;x.fillStyle=`rgba(255,255,255,${.06+R()*.15})`;x.fillRect(px,py,1.2,1.2);}}
   CITIES.forEach(c=>{
-    const px=(c[1]+180)/360*2048,py=(90-c[2])/180*1024,w=c[3];
-    let g=x.createRadialGradient(px,py,0,px,py,10+w*16);g.addColorStop(0,`rgba(255,255,255,${Math.min(.9,.4+w*.3)})`);g.addColorStop(.25,`rgba(255,255,255,${.22*w+.08})`);g.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=g;x.fillRect(px-40,py-40,80,80);
-    const n=26*w+10,sg=5+w*9;
-    for(let i=0;i<n;i++){x.fillStyle=`rgba(255,255,255,${.25+R()*.7})`;const s=.8+R()*1.4;x.fillRect(px+gauss()*sg,py+gauss()*sg*.8,s,s);}
+    const px=(c[1]+180)/360*TW,py=(90-c[2])/180*TH,w=c[3];
+    const rad=(10+w*16)*SC,box=Math.max(12,40*SC);
+    let g=x.createRadialGradient(px,py,0,px,py,rad);g.addColorStop(0,`rgba(255,255,255,${Math.min(.9,.4+w*.3)})`);g.addColorStop(.25,`rgba(255,255,255,${.22*w+.08})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g;x.fillRect(px-box,py-box,box*2,box*2);
+    const n=Math.max(4,(isCompact||isSoftwareGL?8:14)*w+4),sg=(5+w*9)*SC;
+    for(let i=0;i<n;i++){x.fillStyle=`rgba(255,255,255,${.25+R()*.7})`;const s=(.8+R()*1.4)*Math.max(.7,SC);x.fillRect(px+gauss()*sg,py+gauss()*sg*.8,s,s);}
   });
   x.globalCompositeOperation='multiply';x.drawImage(fat,0,0);x.globalCompositeOperation='source-over';
   const mkTex=(c)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
@@ -479,10 +489,12 @@ function frame(now){
     if(wrap.bokeh)wrap.bokeh.style.transform=`translate(${px_c*44}px,${py_c*24}px)`;
   }
   frameN++;
+  if(isSoftwareGL||reduce){animId=null;return;}
   animId=requestAnimationFrame(frame);
 }
 
 function startLoop(){
+  if(isSoftwareGL||reduce){frame(performance.now());return;}
   if(!animId&&!isPaused&&isVisible){
     last=performance.now();lastDraw=0;
     animId=requestAnimationFrame(frame);
