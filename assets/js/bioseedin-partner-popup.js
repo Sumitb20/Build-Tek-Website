@@ -17,9 +17,10 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 999999;
+      z-index: 99998;
       max-width: 390px;
-      width: calc(100vw - 32px);
+      width: calc(100% - 32px);
+      box-sizing: border-box;
       opacity: 0;
       transform: translateY(24px) scale(0.97);
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -147,20 +148,23 @@
     }
     @media (max-width: 640px) {
       #bioseedin-partner-popup-wrap {
-        bottom: 74px; /* avoid overlapping mobile sticky CTA bar */
-        right: 16px;
-        left: 16px;
+        bottom: 14px;
+        right: 12px;
+        left: 12px;
         width: auto;
+        max-width: calc(100% - 24px);
       }
       .bioseedin-card {
-        padding: 14px 16px 16px;
+        padding: 12px 14px 14px;
+        box-sizing: border-box;
+        width: 100%;
       }
       .bioseedin-title {
-        font-size: 14px;
+        font-size: 13.5px;
       }
       .bioseedin-desc {
         font-size: 11.5px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
     }
     @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
@@ -203,10 +207,32 @@
 
     document.body.appendChild(wrap);
 
-    // Show after slight delay
-    setTimeout(() => {
+    // Show cleanly (on narrow mobile screens, avoid covering hero CTAs or visible cookie bar)
+    const showPopup = () => {
+      if (!document.getElementById('bioseedin-partner-popup-wrap')) return;
+      const ck = document.getElementById('cookie-consent-banner');
+      if (window.innerWidth <= 640 && ck && ck.style.display !== 'none') {
+        const h = ck.offsetHeight || 0;
+        if (h > 0) wrap.style.bottom = (h + 10) + 'px';
+      } else if (window.innerWidth <= 640) {
+        wrap.style.bottom = '14px';
+      }
       wrap.classList.add('active');
-    }, 1500);
+    };
+    if (window.innerWidth <= 640 && window.scrollY < 180) {
+      let shown = false;
+      const trigger = () => {
+        if (shown) return;
+        if (window.scrollY >= 180) {
+          shown = true;
+          window.removeEventListener('scroll', trigger);
+          setTimeout(showPopup, 300);
+        }
+      };
+      window.addEventListener('scroll', trigger, { passive: true });
+    } else {
+      setTimeout(showPopup, 1500);
+    }
 
     // Event listeners
     const closeBtn = document.getElementById('bioseedin-close-btn');
