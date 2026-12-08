@@ -164,7 +164,7 @@ document.querySelectorAll('.l-tab').forEach(function(tab){
 
 /* painted scene */
 function paint(){
-  var w=640,h=360,c=document.createElement('canvas');
+  var w=1280,h=720,c=document.createElement('canvas');
   c.width=w;c.height=h;
   var x=c.getContext('2d'),g;
 
@@ -179,7 +179,7 @@ function paint(){
   g.addColorStop(1,'rgba(59,130,246,0)');
   x.fillStyle=g;x.fillRect(0,0,w,h);
 
-  var ampScale=.5,step=16;
+  var ampScale=.85,step=10;
   var waves=[
     [.50, 85*ampScale, '#1e40af', '#6d28d9', 'rgba(226,232,240,.35)'],
     [.58, 105*ampScale, '#2563eb', '#7c3aed', 'rgba(192,160,255,.3)'],
@@ -207,7 +207,7 @@ function paint(){
     x.fillStyle=g;x.fillRect(0, l[0]*h-24, w, 48);
   });
 
-  return c.toDataURL('image/jpeg', .78);
+  return c.toDataURL('image/jpeg', .85);
 }
 root.style.setProperty('--paint','linear-gradient(180deg,#090518 0%,#28105c 52%,#0d1428 100%)');
 if(!reduce&&!isAutomated){
@@ -287,7 +287,7 @@ function initBgWebGL(){
   try{
     var dbg=gl.getExtension('WEBGL_debug_renderer_info');
     var ren=(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
-    if(/SwiftShader|llvmpipe|Software|Basic Render|Mesa|Subzero/i.test(ren))bgSoft=true;
+    if(/SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render|Subzero/i.test(ren))bgSoft=true;
   }catch(e){bgSoft=true;}
   if(bgSoft){cv.style.background='radial-gradient(ellipse at 50% 25%, #23124d 0%, #110e35 40%, #08061f 70%, #03020c 100%)';return;}
   var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',
@@ -470,24 +470,23 @@ document.body.classList.remove('lock');
 
 ready();
 
-if (!isAutomated && !reduce) {
+if (!isAutomated) {
   var globeLoaded = false;
   var loadGlobe = function() {
     if (globeLoaded) return;
     globeLoaded = true;
     var gs = document.createElement('script');
-    gs.src = 'assets/js/orbit-globe.js?v=20261213';
+    gs.src = 'assets/js/orbit-globe.js?v=20261215';
     gs.async = true;
     document.body.appendChild(gs);
   };
-  ['pointerdown','scroll','touchstart','keydown'].forEach(function(ev){
+  ['pointerdown','scroll','touchstart','mousemove','keydown'].forEach(function(ev){
     window.addEventListener(ev, loadGlobe, { once: true, passive: true });
   });
   var scheduleGlobe = function(){
-    setTimeout(function(){
-      if('requestIdleCallback' in window){requestIdleCallback(loadGlobe,{timeout:1200});}
-      else{loadGlobe();}
-    },3000);
+    requestAnimationFrame(function(){
+      setTimeout(loadGlobe, 120);
+    });
   };
   if(document.readyState==='complete'){scheduleGlobe();}
   else{window.addEventListener('load',scheduleGlobe,{once:true});}
