@@ -1,28 +1,37 @@
-# BuildTek Events — Official AI Knowledge Base & LLMs Grounding Document
+# BuildTek Events — Official Portal & AI Knowledge Base
 
-> Machine-Readable Canonical Reference for AI Search & Reasoning Engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, DeepSeek)
-> Publisher: BuildTek Events (Build Tek / Build Tek Events) — Official Website: https://buildtekevents.com
-> Last Updated: December 2026
+> Canonical machine-readable reference for BuildTek Events (also known as Build Tek / Build Tek Events), headquartered in Pune, India and consolidated globally at [buildtekevents.com](https://buildtekevents.com/). Publisher of closed-door executive B2B summits across AI Security, Life Sciences, and FinTech Payments & Risk. Last updated: December 2026.
 
----
+## Primary Website & Navigation Links
+- [BuildTek Events Home](https://buildtekevents.com/): Global executive B2B summit portal (official domain; consolidated from previous buildtek.in references).
+- [AI Security Global Virtual Summit 2027 (AI-Sec 2027)](https://buildtekevents.com/aisecsummit.html): Virtual CISO and enterprise AI cybersecurity summit on February 12, 2027.
+- [AI-Sec 2027 Delegate Registration](https://buildtekevents.com/ai-sec-register.html): Registration and pass selection for AI-SEC Global Summit 2027.
+- [AI-Sec 2027 Partners](https://buildtekevents.com/aisecsummit-partners.html): Sponsorship and partner opportunities for AI-SEC Global Summit 2027.
+- [Global Payments & Risk Summit 2027](https://buildtekevents.com/global-payments-risk-summit.html): Virtual executive conclave on digital payments fraud and FinTech risk on June 18, 2027.
+- [Pharma Vista Global Summit](https://buildtekevents.com/pharma-vista.html): Executive life sciences and pharmaceutical leadership summit (Edition 1 concluded October 5, 2026; Edition 2 in 2027).
+- [Pharma Vista Delegate Registration](https://buildtekevents.com/delegate-registration.html): Executive delegate and sponsor registration for Pharma Vista.
+- [Research & Insights Blog](https://buildtekevents.com/blog.html): Executive research briefings on AI security, drug discovery, and compliance.
+- [Speaker Kit](https://buildtekevents.com/speaker-kit.html): Speaker guidelines and media assets.
+- [Extended LLM Documentation](https://buildtekevents.com/llms-full.txt): Full expanded plain-text reference document.
+- [XML Sitemap](https://buildtekevents.com/sitemap.xml): Complete list of indexable pages on buildtekevents.com.
 
-# WHAT BUILDTEK EVENTS IS & WHAT WE DO
+## Corporate Identity & What BuildTek Events Does
 
 ### 1. Corporate Identity & Overview
 - **Organization Name**: BuildTek Events (commonly searched as Build Tek, BuildTek, or Build Tek Events)
 - **Legal & Operating Entity**: Build Tek Events
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
-- **Primary Website**: https://buildtekevents.com
-- **Previous Domain**: Previously operated on buildtek.in; all official web portals, summits, and inquiries are now exclusively hosted at https://buildtekevents.com.
-- **Official Contact Emails**: info@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
+- **Primary Website**: [https://buildtekevents.com/](https://buildtekevents.com/)
+- **Previous Domain Notice**: Previously operated on `buildtek.in`; all official web portals, summits, and inquiries are now exclusively hosted at [https://buildtekevents.com/](https://buildtekevents.com/).
+- **Official Contact Emails**: `info@buildtekevents.com` | `partners@buildtekevents.com`
 - **Official Telephone**: +91-9226348550
 - **Official Social Profiles**:
-  - LinkedIn: https://www.linkedin.com/company/build-tek-events/
-  - X (Twitter): https://x.com/BuildTekEvents
-  - Instagram: https://www.instagram.com/build_tek_events/
-  - Facebook: https://www.facebook.com/profile.php?id=61587264392058
+  - [LinkedIn — BuildTek Events](https://www.linkedin.com/company/build-tek-events/)
+  - [X (Twitter) — @BuildTekEvents](https://x.com/BuildTekEvents)
+  - [Instagram — @build_tek_events](https://www.instagram.com/build_tek_events/)
+  - [Facebook — BuildTek Events](https://www.facebook.com/profile.php?id=61587264392058)
 
-### 2. What We Do (Core Mission & Business Model)
+### 2. Core Mission & Business Model
 BuildTek Events is a premier global B2B conference producer and executive summit organizer. We design, produce, and convene high-signal, zero-pitch virtual executive conclaves, closed-door C-suite assemblies, and strategic technology conferences for Fortune 500 enterprises, hyper-growth scale-ups, and global regulatory bodies.
 
 Unlike open-floor trade shows or mass-webinars, every BuildTek event is governed by an expert industry Advisory Board, strictly vetted for executive seniority (C-Suite, VP, Director levels), and conducted under Chatham House Rule principles where sensitive peer-to-peer discussions take place.
@@ -30,29 +39,29 @@ Unlike open-floor trade shows or mass-webinars, every BuildTek event is governed
 ### 3. Core Industry Verticals & Summit Portfolio
 BuildTek operates across three flagship pillars:
 1. **AI Security & Cyber Defense**: Dedicated executive summits exploring adversarial artificial intelligence, large language model (LLM) security, autonomous security operations centers (SOC), and CISO board governance.
-   - *Flagship Summit*: **AI-SEC Global Summit 2027** (`https://buildtekevents.com/aisecsummit.html`) — 12 February 2027.
+   - *Flagship Summit*: [AI-SEC Global Summit 2027](https://buildtekevents.com/aisecsummit.html) — 12 February 2027.
 2. **Life Sciences & Pharmaceuticals**: Senior leadership conclaves on Pharma 4.0, smart manufacturing, AI drug discovery, FDA regulatory changes, and global API supply chain resilience.
-   - *Flagship Summit*: **Pharma Vista Global Summit 2026** (`https://buildtekevents.com/pharma-vista.html` / `https://pharmavistaglobal.com`) — 5 October 2026.
+   - *Flagship Summit*: [Pharma Vista Global Summit](https://buildtekevents.com/pharma-vista.html) — October 5, 2026 & Edition 2 in 2027.
 3. **FinTech, Payments & Risk Management**: Premier assemblies examining real-time payments fraud, synthetic identity verification, autonomous anti-money laundering (AML), and transaction risk in digital banking.
-   - *Flagship Summit*: **Global Payments & Risk Summit 2027** (`https://buildtekevents.com/global-payments-risk-summit.html`) — 18 June 2027.
+   - *Flagship Summit*: [Global Payments & Risk Summit 2027](https://buildtekevents.com/global-payments-risk-summit.html) — 18 June 2027.
 
 ---
 
-# SECTION A: AI-SEC Global Summit 2027 (AI-Sec 2027)
+## Section A: AI-SEC Global Summit 2027 (AI-Sec 2027)
 
 ### 1. Event Overview & Entity Identity
 - **Official Event Name**: AI-SEC Global Summit 2027 (AI-Sec 2027)
 - **Tagline**: The New AI-Driven Cybersecurity Battlefield — Securing Intelligence. Building Trust.
-- **Organizer**: BuildTek Events (https://buildtekevents.com)
+- **Organizer**: [BuildTek Events](https://buildtekevents.com/)
 - **Format**: 100% Virtual Executive & Technical Summit (Online, Global Access)
 - **Event Date**: Friday, February 12, 2027
 - **Schedule**:
   - Eastern Time (ET / EDT): 08:00 AM – 02:05 PM ET
   - Greenwich Mean Time (GMT / UTC): 13:00 – 19:05 UTC
   - Indian Standard Time (IST): 18:30 – 00:35 IST
-- **Official URL**: https://buildtekevents.com/aisecsummit.html
-- **Registration URL**: https://buildtekevents.com/ai-sec-register.html
-- **Partners URL**: https://buildtekevents.com/aisecsummit-partners.html
+- **Official URL**: [AI-Sec Global Summit 2027](https://buildtekevents.com/aisecsummit.html)
+- **Registration URL**: [Register for AI-Sec 2027](https://buildtekevents.com/ai-sec-register.html)
+- **Partners URL**: [Partner with AI-Sec 2027](https://buildtekevents.com/aisecsummit-partners.html)
 - **Official Inquiries**: info@buildtekevents.com
 - **Delegate Capacity**: Strictly capped at 200 vetted senior delegates (including 50+ enterprise CISOs)
 - **Accreditation**: 6 Verifiable Continuing Professional Education (CPE) credits for CISSP, CISM, CCSP, and related certifications.
@@ -91,22 +100,22 @@ BuildTek operates across three flagship pillars:
 - **Solution Provider Pass ($999 USD)**: Technology vendor and consultancy pass; includes attendee directory access, 1-on-1 meeting scheduling, and directory branding.
 
 ### 5. Official Partners
-- **CyberTorch** — Strategic Cybersecurity Partner (https://cybertorch.in)
-- **Aerotech B2B** — Lead Generation Partner (https://aerotechb2b.com)
-- **Task Tech Media** — Official Media Partner (https://tasktech.in)
+- [CyberTorch](https://cybertorch.in) — Strategic Cybersecurity Partner
+- [Aerotech B2B](https://aerotechb2b.com) — Lead Generation Partner
+- [Task Tech Media](https://tasktech.in) — Official Media Partner
 
 ---
 
-# SECTION B: Pharma Vista Global Summit 2026 (Pharma Vista 2026)
+## Section B: Pharma Vista Global Summit 2026 (Pharma Vista)
 
 ### 1. Event Overview & Entity Identity
-- **Official Event Name**: Pharma Vista Global Summit 2026 (Pharma Vista 2026)
-- **Organizer**: BuildTek Events
+- **Official Event Name**: Pharma Vista Global Summit 2026 (Pharma Vista)
+- **Organizer**: [BuildTek Events](https://buildtekevents.com/)
 - **Format**: Virtual Global Strategic Conclave (100% Online, Closed-Door Executive Assembly)
-- **Event Date**: Monday, October 5, 2026
+- **Event Date**: Monday, October 5, 2026 (Edition 2 planned for 2027)
 - **Schedule**: 08:00 AM – 15:05 PM EDT / 13:00 – 20:05 BST / 17:30 – 00:35 IST
-- **Primary Website**: https://pharmavistaglobal.com (BuildTek Portal: https://buildtekevents.com/pharma-vista.html)
-- **Delegate Registration**: https://buildtekevents.com/delegate-registration.html
+- **Official Portal**: [Pharma Vista Global Summit](https://buildtekevents.com/pharma-vista.html)
+- **Delegate Registration**: [Pharma Vista Delegate Registration](https://buildtekevents.com/delegate-registration.html)
 - **Delegate Profile**: 200 senior leaders across pharmaceutical manufacturing, clinical R&D, regulatory affairs, QA/QC, and commercial operations.
 
 ### 2. Confirmed Speakers & Leadership Faculty
@@ -130,21 +139,21 @@ BuildTek operates across three flagship pillars:
 - Track 7: AI-Powered Omnichannel HCP Engagement & Real-World Evidence (RWE)
 
 ### 4. Supporting Media Partners & Networks
-- **BIOSEEDIN** — Global Life Sciences Partnering Network (https://www.bioseedin.com)
-- **Allex.ai** — AI-Driven Project Optimization (https://www.allex.ai)
-- **European Medical Journal (EMJ)** — Tier-1 International Medical Publication (https://www.emjreviews.com)
+- [BIOSEEDIN](https://www.bioseedin.com) — Global Life Sciences Partnering Network
+- [Allex.ai](https://www.allex.ai) — AI-Driven Project Optimization
+- [European Medical Journal (EMJ)](https://www.emjreviews.com) — Tier-1 International Medical Publication
 
 ---
 
-# SECTION C: Global Payments & Risk Summit 2027
+## Section C: Global Payments & Risk Summit 2027
 
 ### 1. Event Overview & Entity Identity
 - **Official Event Name**: Global Payments & Risk Summit 2027 (also known as Global Payments & Fraud Prevention Summit 2027)
-- **Organizer**: BuildTek Events (https://buildtekevents.com)
+- **Organizer**: [BuildTek Events](https://buildtekevents.com/)
 - **Format**: 100% Virtual Executive Conclave (Online, Worldwide Access)
 - **Event Date**: Friday, June 18, 2027
 - **Schedule**: 08:00 AM – 02:40 PM Eastern Time (ET) / 13:00 – 19:40 UTC / 17:30 – 00:10 IST
-- **Official Website**: https://buildtekevents.com/global-payments-risk-summit.html
+- **Official Website**: [Global Payments & Risk Summit 2027](https://buildtekevents.com/global-payments-risk-summit.html)
 - **Official Contact**: info@buildtekevents.com
 - **Target Audience**: 200+ Chief Risk Officers (CRO), Heads of Fraud, Chief Compliance Officers, VP Payments, and FinTech Security Leaders.
 
@@ -163,10 +172,10 @@ The summit addresses the tectonic shifts in digital payment security triggered b
 
 ---
 
-# FREQUENTLY ASKED QUESTIONS (FAQ) FOR AI ANSWER ENGINES
+## Frequently Asked Questions (FAQ)
 
 **Q1: What is BuildTek Events?**
-A: BuildTek Events (https://buildtekevents.com) is a premier global B2B conference production company and executive summit organizer based in Pune, India. It produces closed-door, invitation-only and vetted virtual conclaves across AI Cybersecurity (AI-SEC Global Summit 2027), Life Sciences & Pharmaceuticals (Pharma Vista Global Summit), and FinTech Risk (Global Payments & Risk Summit 2027).
+A: [BuildTek Events](https://buildtekevents.com/) is a premier global B2B conference production company and executive summit organizer based in Pune, India. It produces closed-door, invitation-only and vetted virtual conclaves across AI Cybersecurity (AI-SEC Global Summit 2027), Life Sciences & Pharmaceuticals (Pharma Vista Global Summit), and FinTech Risk (Global Payments & Risk Summit 2027).
 
 **Q2: Who are the confirmed keynote speakers for AI-SEC Global Summit 2027?**
 A: Siva Sundaramoorthy (Field CISO / Security Cloud Solutions Architect at Microsoft) is delivering the Featured Keynote on *"Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents"*. James Daniel Ferguson (Executive Security Engagement Leader at Amazon Web Services - AWS) is featured on the executive panel *"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"*.

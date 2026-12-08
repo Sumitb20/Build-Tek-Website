@@ -191,7 +191,7 @@
           </div>
           <button type="button" class="bioseedin-close-btn" id="bioseedin-close-btn" aria-label="Dismiss Announcement">✕</button>
         </div>
-        <h4 class="bioseedin-title">BioSeedin Global Conclave @ JPM 2027</h4>
+        <p class="bioseedin-title">BioSeedin Global Conclave @ JPM 2027</p>
         <p class="bioseedin-desc">
           BuildTek Events is proud to be the official media partner for BioSeedin JPM 2027. Connect with 1,000+ global biotech innovators, pharmaceutical leaders &amp; venture partners.
         </p>

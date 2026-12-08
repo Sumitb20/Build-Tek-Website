@@ -57,5 +57,6 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# --- XML Sitemap Reference ---
+# --- XML Sitemap & Agentic Resource Discovery ---
 Sitemap: https://buildtekevents.com/sitemap.xml
+Agentmap: https://buildtekevents.com/.well-known/ard.json

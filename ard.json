@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "BuildTek Events",
+    "identifier": "buildtekevents.com",
+    "documentationUrl": "https://buildtekevents.com/llms.txt"
+  },
+  "entries": []
+}
+
