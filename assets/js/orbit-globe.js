@@ -27,8 +27,8 @@ function layout(){
   CX=W/2;CY=portrait?H*0.40:H*0.425;RG=S/2;
   PX=CX;PY=Math.min(CY+RG+S*0.16,H-S*0.1);PRX=Math.min(S*1.1,W*0.5);PRY=PRX*0.12;HZ=PY-PRY*0.55;
   for(const k of ['sky','plat','back','front','bokeh']){
-    const kd=(k==='sky')?1:DPR;
-    cv[k].width=Math.round(W*kd);cv[k].height=Math.round(H*kd);ctx[k].setTransform(kd,0,0,kd,0,0);
+    const kd=(k==='sky')?0.5:DPR;
+    cv[k].width=Math.max(1,Math.round(W*kd));cv[k].height=Math.max(1,Math.round(H*kd));ctx[k].setTransform(kd,0,0,kd,0,0);
   }
   const g=S*GK;
   place(cv.gl,CX,CY,g,g);cv.gl.width=cv.gl.height=Math.round(g*GLS);
@@ -62,20 +62,22 @@ function bokehSprite(r,g,b){const c=document.createElement('canvas');c.width=c.h
 /* ---------- skyline ---------- */
 let beacons=[];
 function drawSky(){
-  const x=ctx.sky;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+  const x=ctx.sky;x.setTransform(0.5,0,0,0.5,0,0);x.clearRect(0,0,W,H);
   const R=rng(2024);beacons=[];
   let g=x.createLinearGradient(0,HZ,0,H);g.addColorStop(0,'#1d0a40');g.addColorStop(.3,'#0e0422');g.addColorStop(1,'#04010a');
   x.fillStyle=g;x.fillRect(0,HZ,W,H-HZ);
   x.save();x.beginPath();x.rect(0,HZ,W,H-HZ);x.clip();x.strokeStyle='rgba(190,110,255,.07)';x.lineWidth=1;
-  for(let i=-16;i<=16;i++){x.beginPath();x.moveTo(CX+i*W*.022,HZ);x.lineTo(CX+i*W*.22,H);x.stroke();}
-  for(let i=1;i<10;i++){const y=HZ+(H-HZ)*Math.pow(i/10,1.9);x.globalAlpha=.8;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
+  for(let i=-12;i<=12;i++){x.beginPath();x.moveTo(CX+i*W*.03,HZ);x.lineTo(CX+i*W*.3,H);x.stroke();}
+  for(let i=1;i<8;i++){const y=HZ+(H-HZ)*Math.pow(i/8,1.9);x.globalAlpha=.8;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
   x.restore();
 
-  const cityC=document.createElement('canvas');cityC.width=W;cityC.height=H;const cx=cityC.getContext('2d');
+  const cw=Math.max(1,Math.round(W*0.5)),ch=Math.max(1,Math.round(H*0.5));
+  const cityC=document.createElement('canvas');cityC.width=cw;cityC.height=ch;const cx=cityC.getContext('2d');
+  cx.setTransform(0.5,0,0,0.5,0,0);
   const LAY=[
-   {wr:[20,42],hr:[.12,.34],a:.58,win:.07,cw:6,ch:9,c:['#2a0f5e','#170644','#0d0328']},
-   {wr:[26,56],hr:[.10,.30],a:.82,win:.10,cw:6,ch:9,c:['#1f0a4a','#10042f','#08021c']},
-   {wr:[36,84],hr:[.07,.24],a:1,win:.13,cw:6,ch:9,c:['#150636','#0b0222','#06011a']}];
+   {wr:[22,46],hr:[.12,.34],a:.58,win:.07,cw:7,ch:10,c:['#2a0f5e','#170644','#0d0328']},
+   {wr:[28,60],hr:[.10,.30],a:.82,win:.10,cw:7,ch:10,c:['#1f0a4a','#10042f','#08021c']},
+   {wr:[38,88],hr:[.07,.24],a:1,win:.13,cw:7,ch:10,c:['#150636','#0b0222','#06011a']}];
   LAY.forEach((L,li)=>{
     cx.save();cx.globalAlpha=L.a;
     let px=-30;
@@ -86,23 +88,25 @@ function drawSky(){
       if(R()<.09)h*=1.45;
       h=Math.min(h,HZ-30);
       tower(cx,px,w,h,L,R,li);
-      px+=w*lerp(.65,1.05,R());
+      px+=w*lerp(.72,1.15,R());
     }
     if(li===1)pearl(cx,W*.17,HZ,H*.40,L);
     if(li===2)pearl(cx,W*.86,HZ,H*.33,L,true);
     cx.restore();
   });
+  cx.setTransform(1,0,0,1,0,0);
   cx.globalCompositeOperation='source-atop';
-  const fg=cx.createLinearGradient(0,HZ-H*.45,0,HZ);fg.addColorStop(0,'rgba(90,40,170,0)');fg.addColorStop(1,'rgba(95,40,170,.32)');
-  cx.fillStyle=fg;cx.fillRect(0,0,W,HZ);cx.globalCompositeOperation='source-over';
+  const hzs=ch*(HZ/H);
+  const fg=cx.createLinearGradient(0,ch*.25,0,hzs);fg.addColorStop(0,'rgba(90,40,170,0)');fg.addColorStop(1,'rgba(95,40,170,.32)');
+  cx.fillStyle=fg;cx.fillRect(0,0,cw,hzs);cx.globalCompositeOperation='source-over';
   let hg=x.createRadialGradient(CX,HZ,0,CX,HZ,W*.55);hg.addColorStop(0,'rgba(255,130,200,.22)');hg.addColorStop(.4,'rgba(160,70,255,.12)');hg.addColorStop(1,'rgba(120,40,220,0)');
   x.save();x.beginPath();x.rect(0,0,W,HZ);x.clip();x.fillStyle=hg;x.fillRect(0,0,W,H);x.restore();
   x.drawImage(cityC,0,0,W,H);
-  const rc=document.createElement('canvas');rc.width=W;rc.height=H;const rq=rc.getContext('2d');
-  rq.save();rq.translate(0,2*HZ);rq.scale(1,-1);rq.drawImage(cityC,0,0,W,H);rq.restore();
+  const rc=document.createElement('canvas');rc.width=cw;rc.height=ch;const rq=rc.getContext('2d');
+  rq.save();rq.translate(0,2*hzs);rq.scale(1,-1);rq.drawImage(cityC,0,0,cw,ch);rq.restore();
   rq.globalCompositeOperation='destination-out';
-  const rg=rq.createLinearGradient(0,HZ,0,HZ+(H-HZ)*.8);rg.addColorStop(0,'rgba(0,0,0,.35)');rg.addColorStop(1,'rgba(0,0,0,1)');
-  rq.fillStyle=rg;rq.fillRect(0,HZ,W,H-HZ);rq.clearRect(0,0,W,HZ);
+  const rg=rq.createLinearGradient(0,hzs,0,hzs+(ch-hzs)*.8);rg.addColorStop(0,'rgba(0,0,0,.35)');rg.addColorStop(1,'rgba(0,0,0,1)');
+  rq.fillStyle=rg;rq.fillRect(0,hzs,cw,ch-hzs);rq.clearRect(0,0,cw,hzs);
   x.save();x.globalAlpha=.48;x.drawImage(rc,0,0,W,H);x.restore();
   const hl=x.createLinearGradient(0,HZ-2,0,HZ+22);hl.addColorStop(0,'rgba(255,150,230,.0)');hl.addColorStop(.12,'rgba(255,150,230,.5)');hl.addColorStop(1,'rgba(160,70,255,0)');
   x.fillStyle=hl;x.fillRect(0,HZ-2,W,24);
@@ -222,7 +226,7 @@ const ORB=[
 ];
 (()=>{const R=rng(5);ORB.forEach(o=>{
   const B=mul(Rz(o.b*Math.PI/180),Rx(o.a*Math.PI/180));o.e1=app(B,[1,0,0]);o.e2=app(B,[0,0,1]);
-  o.dust=[];for(let i=0;i<110;i++)o.dust.push({t:R()*TAU,dr:(R()-.5)*.09,dy:(R()-.5)*.05,v:lerp(.8,1.15,R()),s:lerp(.6,1.5,R()),al:lerp(.15,.8,R())});
+  o.dust=[];for(let i=0;i<48;i++)o.dust.push({t:R()*TAU,dr:(R()-.5)*.09,dy:(R()-.5)*.05,v:lerp(.8,1.15,R()),s:lerp(.6,1.5,R()),al:lerp(.15,.8,R())});
   o.ph=[];for(let i=0;i<o.n;i++)o.ph.push(R()*TAU);
 });})();
 function pt(o,th,r){const c=Math.cos(th)*r,s=Math.sin(th)*r;return [o.e1[0]*c+o.e2[0]*s,o.e1[1]*c+o.e2[1]*s,o.e1[2]*c+o.e2[2]*s];}
@@ -233,7 +237,7 @@ function drawRings(T,intro){
   for(const o of ORB){
     const [r,g,b]=COL[o.c];
     // hairline
-    const N=120;
+    const N=60;
     xb.beginPath();xf.beginPath();
     let prev=null;
     for(let i=0;i<=N;i++){
@@ -252,7 +256,7 @@ function drawRings(T,intro){
     // comets
     for(let k=0;k<o.n;k++){
       const head=o.ph[k]+T*o.sp+k*Math.PI;const dirn=Math.sign(o.sp)||1;
-      const tail=o.tail*intro,NS=56;
+      const tail=o.tail*intro,NS=20;
       let pp=pt(o,head,o.r);
       for(let i=1;i<=NS;i++){
         const f=i/NS,th=head-dirn*tail*f,p=pt(o,th,o.r);
@@ -301,7 +305,7 @@ function drawArcs(T,M,intro){
     if(fade<=0)return;
     const a=CU[p[0]],b=CU[p[1]],om=Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1));if(om<.05)return;
     const lift=.08+.20*om/Math.PI,ts=u<.42?Math.max(0,head-.5):.5*(1-fade);
-    const NS=48;let prev=null;
+    const NS=18;let prev=null;
     // faint full path
     x.beginPath();let pv=null;
     for(let i=0;i<=NS;i++){const s=i/NS*head;const v=app(M,arcPoint(a,b,om,s,lift));const sx=CX+v[0]*RG,sy=CY-v[1]*RG;if(pv&&vis(v)&&pv.ok){x.moveTo(pv.x,pv.y);x.lineTo(sx,sy);}pv={x:sx,y:sy,ok:vis(v)};}

@@ -64,8 +64,8 @@
       document.head.appendChild(s);
     }
     if (!navigator.webdriver && !/bot|crawl|spider|slurp|inspection|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) {
-      ['pointerdown','scroll','keydown','mousemove'].forEach(function(ev){ window.addEventListener(ev, loadGA, {once:true,passive:true}); });
-      window.addEventListener('load', function(){ setTimeout(loadGA, 3500); }, {once:true});
+      ['pointerdown','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev, loadGA, {once:true,passive:true}); });
+      window.addEventListener('load', function(){ setTimeout(loadGA, 4000); }, {once:true});
     }
   })();
 </script>
@@ -917,7 +917,7 @@ footer{position:relative;z-index:5;padding:26px 6vw;font-size:10px;letter-spacin
 <section id="fin"><div class="bg"></div><div class="in"><h2><span class="m"><span>Where</span></span> <span class="m"><span>Industry</span></span> <span class="m"><span>Leaders</span></span> <span class="m"><span>Meet</span></span> <span class="m"><span><em>What's Next.</em></span></span></h2><p class="sub" data-r>Explore the next Build Tek Events experience.</p><div class="cta" data-r><a class="btn p" href="#events">Explore Events</a><a class="btn" href="#partner">Partner With Us</a></div></div></section>
 </main>
 <footer><span>© BuildTek Events (Build Tek) · buildtekevents.com</span><div class="footer-social-links"><a href="https://www.linkedin.com/company/build-tek-events/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/BuildTekEvents" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.instagram.com/build_tek_events/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61587264392058" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/919226348550" target="_blank" rel="noopener">WhatsApp</a><a href="aisecsummit.html">AI-Sec 2027</a><a href="global-payments-risk-summit.html">Payments &amp; Risk 2027</a><a href="pharma-vista.html">Pharma Vista</a><a href="blog.html">Insights &amp; Blog</a><a href="speaker-kit.html">Speaker Kit</a><a href="dubai-coming-soon.html">Dubai Forum</a></div><span><a href="mailto:partners@buildtekevents.com" style="color:inherit">partners@buildtekevents.com</a> · +91 92263 48550</span></footer>
-<script src="assets/js/home.js?v=20261211" defer></script>
+<script src="assets/js/home.js?v=20261212" defer></script>
 <script>
   if ('serviceWorker' in navigator && !navigator.webdriver && !/bot|crawl|spider|slurp|inspection|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) {
     window.addEventListener('load', () => {
