@@ -476,7 +476,7 @@ if (!isAutomated) {
     if (globeLoaded) return;
     globeLoaded = true;
     var gs = document.createElement('script');
-    gs.src = 'assets/js/orbit-globe.js?v=20261215';
+    gs.src = 'assets/js/orbit-globe.js?v=20261216';
     gs.async = true;
     document.body.appendChild(gs);
   };
