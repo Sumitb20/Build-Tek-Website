@@ -343,15 +343,30 @@ let isSoftwareGL=!!(navigator.webdriver||/bot|crawl|spider|slurp|inspection|ligh
 
 /* ---------- WebGL globe ---------- */
 let glr=null;
+function draw2DGlobeFallback(){
+  const g2=cv.gl.getContext('2d');if(!g2)return null;
+  const paint2D=()=>{
+    const w=cv.gl.width,h=cv.gl.height,r=w/(2*GK),cx=w/2,cy=h/2;
+    g2.clearRect(0,0,w,h);
+    const gr=g2.createRadialGradient(cx-r*.3,cy-r*.3,r*.08,cx,cy,r);
+    gr.addColorStop(0,'rgba(180,115,255,.44)');gr.addColorStop(.55,'rgba(72,28,150,.88)');gr.addColorStop(1,'rgba(8,2,26,.96)');
+    g2.save();g2.fillStyle=gr;g2.beginPath();g2.arc(cx,cy,r,0,TAU);g2.fill();
+    g2.strokeStyle='rgba(205,120,255,.48)';g2.lineWidth=Math.max(1.5,w*.004);g2.stroke();g2.restore();
+  };
+  return {resize:paint2D,draw:paint2D};
+}
 function initGL(){
-  if(isSoftwareGL||reduce)return null;
-  const gl=cv.gl.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
-  if(!gl){isSoftwareGL=true;return null;}
+  if(isSoftwareGL||reduce)return draw2DGlobeFallback();
   try{
-    const dbg=gl.getExtension('WEBGL_debug_renderer_info');
-    const ren=(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
+    const tc=document.createElement('canvas').getContext('webgl2',{alpha:true});
+    if(!tc){isSoftwareGL=true;return draw2DGlobeFallback();}
+    const dbg=tc.getExtension('WEBGL_debug_renderer_info');
+    const ren=(dbg?tc.getParameter(dbg.UNMASKED_RENDERER_WEBGL):tc.getParameter(tc.RENDERER))||'';
     if(/SwiftShader|llvmpipe|Software|Basic Render|Mesa|Subzero/i.test(ren))isSoftwareGL=true;
   }catch(e){isSoftwareGL=true;}
+  if(isSoftwareGL)return draw2DGlobeFallback();
+  const gl=cv.gl.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
+  if(!gl){isSoftwareGL=true;return null;}
   const TW=512,TH=256,SC=0.25;
   const land=document.createElement('canvas');land.width=TW;land.height=TH;const lx=land.getContext('2d');
   lx.fillStyle='#000';lx.fillRect(0,0,TW,TH);const path=new Path2D(LAND_PATH);

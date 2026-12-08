@@ -289,6 +289,7 @@ function initBgWebGL(){
     var ren=(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||'';
     if(/SwiftShader|llvmpipe|Software|Basic Render|Mesa|Subzero/i.test(ren))bgSoft=true;
   }catch(e){bgSoft=true;}
+  if(bgSoft){cv.style.background='radial-gradient(ellipse at 50% 25%, #23124d 0%, #110e35 40%, #08061f 70%, #03020c 100%)';return;}
   var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',
   fs='precision highp float;uniform vec2 R,M;uniform float T;'+
   'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'+
@@ -386,10 +387,11 @@ function story(){
   if(reduce||isAutomated)return;
   var tr=$('#track'),he=$('#hero'),hc=$('#hero-content'),sc=$('#scene'),ev=$('#evi');
   if(!tr||!he||!sc||!ev)return;
-  var trH=0,curVh=vh,tick=false;
-  function measure(){trH=Math.max(1,tr.offsetHeight-innerHeight);curVh=innerHeight;}
+  var trH=vw<=960?Math.round(vh*0.8):Math.round(vh*2.8),curVh=vh,measured=false,tick=false;
+  function measure(){trH=Math.max(1,tr.offsetHeight-innerHeight);curVh=innerHeight;measured=true;}
   function applyStory(){
     tick=false;
+    if(!measured)measure();
     var p=Math.max(0,Math.min(1,window.scrollY/trH));
     if(p<=0.001){
       he.style.opacity='1';he.style.transform='none';
@@ -405,8 +407,7 @@ function story(){
     var eo=p<.44?Math.min(1,Math.max(0,(p-.30)/.14)):Math.max(0,1-(p-.72)/.14);
     ev.style.opacity=eo.toFixed(3);
   }
-  requestAnimationFrame(measure);
-  window.addEventListener('resize',function(){requestAnimationFrame(measure);},{passive:true});
+  window.addEventListener('resize',function(){measured=false;},{passive:true});
   window.addEventListener('scroll',function(){
     if(!tick&&window.scrollY<=trH+curVh){tick=true;requestAnimationFrame(applyStory);}
   },{passive:true});
@@ -475,7 +476,7 @@ if (!isAutomated && !reduce) {
     if (globeLoaded) return;
     globeLoaded = true;
     var gs = document.createElement('script');
-    gs.src = 'assets/js/orbit-globe.js?v=20261212';
+    gs.src = 'assets/js/orbit-globe.js?v=20261213';
     gs.async = true;
     document.body.appendChild(gs);
   };
@@ -486,7 +487,7 @@ if (!isAutomated && !reduce) {
     setTimeout(function(){
       if('requestIdleCallback' in window){requestIdleCallback(loadGlobe,{timeout:1200});}
       else{loadGlobe();}
-    },2200);
+    },3000);
   };
   if(document.readyState==='complete'){scheduleGlobe();}
   else{window.addEventListener('load',scheduleGlobe,{once:true});}

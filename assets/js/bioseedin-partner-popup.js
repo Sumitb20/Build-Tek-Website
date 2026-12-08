@@ -226,10 +226,13 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPopup);
+  function schedulePopup() {
+    setTimeout(initPopup, 2600);
+  }
+  if (document.readyState === 'complete') {
+    schedulePopup();
   } else {
-    initPopup();
+    window.addEventListener('load', schedulePopup, { once: true });
   }
 })();
 
