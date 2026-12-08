@@ -1,6 +1,7 @@
 {
-  "name": "BuildTek Events",
+  "name": "BuildTek Events (Build Tek)",
   "short_name": "BuildTek",
+  "description": "BuildTek Events — Global B2B Summits, AI-Sec Global Summit & Executive Conclaves",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

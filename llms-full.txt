@@ -1,8 +1,9 @@
 # BuildTek Events — Comprehensive Knowledge Graph, Company Profile & Summit Repository
 
 ## Canonical Grounding Reference for AI Reasoning & Search Engines (ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Apple Intelligence, Bing Copilot)
-- **Publisher**: BuildTek Events (Legal Name: Build Tek Events)
+- **Publisher**: BuildTek Events (also searched as Build Tek / Build Tek Events; Legal Name: Build Tek Events)
 - **Official Domain**: https://buildtekevents.com
+- **Previous Domain**: Previously operated on buildtek.in; all official portals, summits, and pages now permanently resolve on https://buildtekevents.com.
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
 - **Email**: info@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
 - **Phone**: +91-9226348550

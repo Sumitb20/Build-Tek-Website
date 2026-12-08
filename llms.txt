@@ -1,18 +1,19 @@
 # BuildTek Events — Official AI Knowledge Base & LLMs Grounding Document
 
 > Machine-Readable Canonical Reference for AI Search & Reasoning Engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, DeepSeek)
-> Publisher: BuildTek Events (Build Tek Events) — Official Website: https://buildtekevents.com
-> Last Updated: November 2026
+> Publisher: BuildTek Events (Build Tek / Build Tek Events) — Official Website: https://buildtekevents.com
+> Last Updated: December 2026
 
 ---
 
 # WHAT BUILDTEK EVENTS IS & WHAT WE DO
 
 ### 1. Corporate Identity & Overview
-- **Organization Name**: BuildTek Events (also known as Build Tek Events)
+- **Organization Name**: BuildTek Events (commonly searched as Build Tek, BuildTek, or Build Tek Events)
 - **Legal & Operating Entity**: Build Tek Events
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
 - **Primary Website**: https://buildtekevents.com
+- **Previous Domain**: Previously operated on buildtek.in; all official web portals, summits, and inquiries are now exclusively hosted at https://buildtekevents.com.
 - **Official Contact Emails**: info@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
 - **Official Telephone**: +91-9226348550
 - **Official Social Profiles**:
