@@ -37,29 +37,33 @@ if(!$('#evl .ev')){
 }
 $('#il').innerHTML=DATA.industries.map(function(x){return'<a class="ind" style="--c1:'+x[1]+';--c2:'+x[2]+'"><b data-t="'+x[0]+'"><span class="m" style="margin:0"><span>'+x[0]+'</span></span></b><u></u></a>'}).join('');
 $('#bn').innerHTML=DATA.benefits.map(function(b){return'<div data-r><h3>'+b[0]+'</h3><p>'+b[1]+'</p></div>'}).join('');
-/* Render Past Events */
-if($('#past-evl')){
-  $('#past-evl').innerHTML=DATA.pastEvents.map(function(e){
-    var imgHtml=e.img?'<img src="'+e.img+'" alt="'+e.name+'" class="art-img" width="'+(e.w||500)+'" height="'+(e.h||690)+'" loading="lazy" decoding="async" style="object-position:'+(e.pos||'center')+';">':'';
-    return '<article class="ev rev past-ev-article"><div class="art" style="--a:'+e.c[0]+';--b:'+e.c[1]+'"><i class="art-glow"></i>'+imgHtml+'<div class="past-art-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>CONCLUDED · 5TH OCT 2026</div></div><div class="ec"><div class="ev-badge-row" data-r><p class="k" style="margin:0">'+e.edition+'</p><span class="ev-date-pill past-completed-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'+e.date+'</span></div><h3>'+M(e.name)+'</h3><div class="tags" data-r>'+e.tags.map(function(t){return'<span>'+t+'</span>'}).join('')+'</div><p class="d" data-r>'+e.desc+'</p><div class="past-metrics-row" data-r>'+e.metrics.map(function(m){return'<div class="pm-box"><b>'+m.num+'</b><span>'+m.label+'</span></div>'}).join('')+'</div><div class="past-highlights-box" data-r><div class="ph-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Landmark Outcomes &amp; Keynotes</div><ul class="ph-list">'+e.highlights.map(function(h){return'<li>'+h+'</li>'}).join('')+'</ul></div><div class="cta" data-r style="margin-top:20px"><a class="btn p" href="'+e.url+'" target="_blank" rel="noopener">Explore Summit Archive &amp; Replay</a><a class="btn" href="#partner">Inquire 2027 Sponsorship</a></div></div></article>';
-  }).join('');
-}
-
-/* Render Official Partners */
+/* Render Past Events & Partners (chunk 1) */
 function renderPartners(el,list){
+  if(!el)return;
   el.innerHTML=list.map(function(p){
     return '<a href="'+p.url+'" target="_blank" rel="noopener" class="partner-card-link" title="'+p.name+' — '+p.role+'"><div class="partner-img-wrap"><img src="'+p.src+'" alt="'+p.name+'" width="'+(p.w||240)+'" height="'+(p.h||60)+'" loading="lazy" decoding="async"></div><div class="partner-card-info"><span class="partner-name">'+p.name+'</span><span class="partner-role-pill">'+p.role+'</span></div></a>';
   }).join('');
 }
-renderPartners($('#lp'),DATA.partners);
-
-/* Render Delegates with SVG Logos */
 function renderDelegates(el,list){
+  if(!el)return;
   el.innerHTML=list.map(function(d){
     return '<a href="'+(d.url||'#')+'" target="_blank" rel="noopener" class="logo-card" data-cat="'+d.cat+'" title="'+d.name+' ('+d.catName+')">'+d.svg+'<span class="logo-company-label">'+d.name+'</span></a>';
   }).join('');
 }
-renderDelegates($('#ld'),DATA.delegates);
+setTimeout(function(){
+  if($('#past-evl')){
+    $('#past-evl').innerHTML=DATA.pastEvents.map(function(e){
+      var imgHtml=e.img?'<img src="'+e.img+'" alt="'+e.name+'" class="art-img" width="'+(e.w||500)+'" height="'+(e.h||690)+'" loading="lazy" decoding="async" style="object-position:'+(e.pos||'center')+';">':'';
+      return '<article class="ev rev past-ev-article"><div class="art" style="--a:'+e.c[0]+';--b:'+e.c[1]+'"><i class="art-glow"></i>'+imgHtml+'<div class="past-art-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>CONCLUDED · 5TH OCT 2026</div></div><div class="ec"><div class="ev-badge-row" data-r><p class="k" style="margin:0">'+e.edition+'</p><span class="ev-date-pill past-completed-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'+e.date+'</span></div><h3>'+M(e.name)+'</h3><div class="tags" data-r>'+e.tags.map(function(t){return'<span>'+t+'</span>'}).join('')+'</div><p class="d" data-r>'+e.desc+'</p><div class="past-metrics-row" data-r>'+e.metrics.map(function(m){return'<div class="pm-box"><b>'+m.num+'</b><span>'+m.label+'</span></div>'}).join('')+'</div><div class="past-highlights-box" data-r><div class="ph-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Landmark Outcomes &amp; Keynotes</div><ul class="ph-list">'+e.highlights.map(function(h){return'<li>'+h+'</li>'}).join('')+'</ul></div><div class="cta" data-r style="margin-top:20px"><a class="btn p" href="'+e.url+'" target="_blank" rel="noopener">Explore Summit Archive &amp; Replay</a><a class="btn" href="#partner">Inquire 2027 Sponsorship</a></div></div></article>';
+    }).join('');
+  }
+  renderPartners($('#lp'),DATA.partners);
+  setTimeout(function(){
+    renderDelegates($('#ld'),DATA.delegates);
+    if(typeof computeSectionOffsets==='function')requestAnimationFrame(computeSectionOffsets);
+    if(typeof reveals==='function')reveals();
+  },0);
+},0);
 
 /* Tab Filtering */
 document.querySelectorAll('.l-tab').forEach(function(tab){
@@ -466,7 +470,6 @@ window.addEventListener('scroll', function(){
 function ready(){
   document.body.classList.remove('lock');
   if(typeof story === 'function'){ story(); }
-  if(typeof reveals === 'function'){ reveals(); }
 }
 
 var ldr = document.getElementById('loader');
@@ -483,22 +486,21 @@ if (!isAutomated && !reduce) {
     if (globeLoaded) return;
     globeLoaded = true;
     var gs = document.createElement('script');
-    gs.src = 'assets/js/orbit-globe.js?v=20261210';
+    gs.src = 'assets/js/orbit-globe.js?v=20261211';
     gs.async = true;
     document.body.appendChild(gs);
   };
-  ['pointerdown','scroll','touchstart'].forEach(function(ev){
+  ['pointerdown','scroll','touchstart','mousemove'].forEach(function(ev){
     window.addEventListener(ev, loadGlobe, { once: true, passive: true });
   });
-  if(document.readyState==='complete'){
-    if('requestIdleCallback' in window){requestIdleCallback(loadGlobe,{timeout:1200});}
-    else{setTimeout(loadGlobe,350);}
-  }else{
-    window.addEventListener('load',function(){
-      if('requestIdleCallback' in window){requestIdleCallback(loadGlobe,{timeout:1200});}
-      else{setTimeout(loadGlobe,350);}
-    },{once:true});
-  }
+  var scheduleGlobe = function(){
+    setTimeout(function(){
+      if('requestIdleCallback' in window){requestIdleCallback(loadGlobe,{timeout:1500});}
+      else{loadGlobe();}
+    },1800);
+  };
+  if(document.readyState==='complete'){scheduleGlobe();}
+  else{window.addEventListener('load',scheduleGlobe,{once:true});}
 } else {
   var hvt = document.getElementById('heroVideoToggle');
   if (hvt) hvt.style.display = 'none';

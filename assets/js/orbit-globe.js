@@ -177,7 +177,7 @@ function drawPlat(T,intro){
   x.save();x.translate(PX,PY);x.scale(1,PRY/PRX);
   let g=x.createRadialGradient(0,0,0,0,0,PRX);g.addColorStop(0,`rgba(255,190,120,${.62*intro})`);g.addColorStop(.35,`rgba(255,120,70,${.32*intro})`);g.addColorStop(.7,`rgba(140,60,255,${.14*intro})`);g.addColorStop(1,'rgba(120,40,255,0)');
   x.fillStyle=g;x.beginPath();x.arc(0,0,PRX,0,TAU);x.fill();
-  const ring=(f,lw,col,blur,dash,off,alpha=1)=>{x.save();x.globalAlpha=alpha*intro;x.strokeStyle=col;x.lineWidth=lw;if(!isCompact&&!isSoftwareGL&&blur){x.shadowColor=col;x.shadowBlur=blur;}x.setLineDash(dash||[]);x.lineDashOffset=off||0;x.beginPath();x.arc(0,0,PRX*f,0,TAU);x.stroke();x.restore();};
+  const ring=(f,lw,col,blur,dash,off,alpha=1)=>{x.save();x.globalAlpha=alpha*intro;x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash||[]);x.lineDashOffset=off||0;x.beginPath();x.arc(0,0,PRX*f,0,TAU);x.stroke();x.restore();};
   ring(1,3,'rgba(255,170,90,1)',20,null,0,1);
   ring(.985,6,'rgba(255,130,60,.35)',0,null,0,.5);
   ring(.9,1.4,'rgba(255,214,160,.9)',8,[1.5,11],-T*26,.9);
@@ -187,7 +187,7 @@ function drawPlat(T,intro){
   ring(.34,1.1,'rgba(180,120,255,.9)',8,[3,6],T*20,.8);
   ring(.2,1.4,'rgba(255,240,220,.95)',12,null,0,.8);
   // sweeping arcs
-  for(let k=0;k<3;k++){const a0=T*(.7+k*.25)+k*2.1;x.save();x.globalAlpha=.9*intro;x.lineCap='round';x.strokeStyle=k?'rgba(224,90,255,.9)':'rgba(255,190,110,.95)';x.lineWidth=3.5-k*.8;if(!isCompact&&!isSoftwareGL){x.shadowColor=x.strokeStyle;x.shadowBlur=18;}x.beginPath();x.arc(0,0,PRX*(.92-k*.17),a0,a0+.9-k*.2);x.stroke();x.restore();}
+  for(let k=0;k<3;k++){const a0=T*(.7+k*.25)+k*2.1;x.save();x.globalAlpha=.9*intro;x.lineCap='round';x.strokeStyle=k?'rgba(224,90,255,.9)':'rgba(255,190,110,.95)';x.lineWidth=3.5-k*.8;x.beginPath();x.arc(0,0,PRX*(.92-k*.17),a0,a0+.9-k*.2);x.stroke();x.restore();}
   x.restore();
   // beams
   for(const b of beams){
@@ -364,7 +364,7 @@ function initGL(){
   x.fillStyle='#000';x.fillRect(0,0,TW,TH);x.globalCompositeOperation='lighter';
   const R=rng(77),gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=R();return(u-2)/.58};
   // rural scatter
-  const maxRural=isCompact?2800:4500,maxIters=maxRural*3;
+  const maxRural=isCompact?2000:2600,maxIters=maxRural*3;
   for(let i=0,n=0;i<maxIters&&n<maxRural;i++){const px=R()*TW|0,py=(R()*TH)|0;if(data[(py*TW+px)*4]>128){n++;x.fillStyle=`rgba(255,255,255,${.06+R()*.15})`;x.fillRect(px,py,1.2,1.2);}}
   CITIES.forEach(c=>{
     const px=(c[1]+180)/360*TW,py=(90-c[2])/180*TH,w=c[3];
@@ -468,13 +468,11 @@ function frame(now){
   const M=mul(Rz(TZ),mul(Rx(TX),Ry(spin)));
   if(glr){
     glr.draw(M,T);
-    if((frameN&1)===0 && !isCompact && (W >= 768)){
+    if(frameN>0&&(frameN&3)===0&&!isCompact&&(W>=768)){
       for(const k of ['bl1','bl2','refl']){
         const c=cv[k],q=ctx[k];
         q.clearRect(0,0,c.width,c.height);
-        q.filter=k==='refl'?'contrast(1.6) brightness(.8)':'contrast(2.6) brightness(.75)';
         q.drawImage(cv.gl,0,0,c.width,c.height);
-        q.filter='none';
       }
     }
   }
