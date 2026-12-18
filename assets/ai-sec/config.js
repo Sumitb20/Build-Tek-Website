@@ -37,8 +37,8 @@ window.AI_SEC_CONFIG = {
         targetCapacity: 200, // True capacity cap
         targetCISOs: 50,     // Target CISO attendance
         
-        // Confirmed speakers & participating leaders from Microsoft & AWS
-        cisoConfirmedCount: "2 Confirmed Faculty (Microsoft & AWS)",
+        // Confirmed speakers & participating faculty
+        cisoConfirmedCount: "5 Confirmed Faculty",
         seatsRegistered: null,
         
         // Set to true only when Fortune 500 company permissions are signed
@@ -128,46 +128,85 @@ window.AI_SEC_CONFIG = {
         {
             id: "sp-1",
             status: "announced",
-            sessionRole: "Featured Keynote Speaker",
+            variant: "keynote",
+            sessionRole: "FEATURED KEYNOTE SPEAKER",
             topic: "Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents",
             name: "Siva Sundaramoorthy",
             title: "Field CISO / Security Cloud Solutions Architect",
             organization: "Microsoft",
             photo: "./assets/ai-sec/siva_sundaramoorthy.jpg",
             banner: "./assets/ai-sec/siva_sundaramoorthy_poster.jpg",
-            linkedin: "https://www.linkedin.com/in/siva-sundaramoorthy/"
+            linkedin: "https://www.linkedin.com/in/siva-sundaramoorthy/",
+            sessionAbstract: "Opening executive keynote examining autonomous AI agents in production, model context boundaries, automated identity delegation, and architectural runtime enforcement across multi-cloud ecosystems."
         },
         {
             id: "sp-2",
             status: "announced",
-            sessionRole: "Executive Panel Speaker",
+            variant: "keynote",
+            sessionRole: "KEYNOTE SPEAKER",
+            topic: "Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence",
+            name: "Amber Hart",
+            title: "AVP, GenAI Cybersecurity Architect",
+            organization: "Regions Bank",
+            photo: "./assets/ai-sec/amber_hart.jpg",
+            banner: "./assets/ai-sec/amber_hart_poster.jpg",
+            linkedin: "https://www.linkedin.com/in/amber-s-hart/",
+            bio: "Amber Hart is AVP, GenAI Cybersecurity Architect at Regions Bank, where she leads security architecture for enterprise generative AI. She works across business and technology teams to translate AI risk into architecture decisions and guide the secure adoption of generative AI and agentic systems. Her career spans security architecture, engineering, consulting, and IT audit across financial services, energy and utilities, higher education, healthcare, and technology. She has led multicloud security initiatives, developed application security and DevSecOps practices for blockchain products, and assessed organizational readiness for post-quantum cryptography and helped shape the transition strategy. Her experience designing, implementing, and assessing security controls informs how she approaches emerging technologies. Amber holds an MBA, a graduate certificate in AI Business Innovation, and a master’s degree in Information Systems Audit and Control, all from Georgia State University. She is a Certified Information Systems Auditor (CISA).",
+            sessionAbstract: "When an enterprise AI agent tries to take action, whose authority does it use, and how can the security team verify what happened? This keynote follows a fictional security assistant as it retrieves an internal policy and attempts to create a ticket through a tool connected via the Model Context Protocol (MCP). Using one allowed request and one denied request, Amber will show how MCP server governance, agent authorization, and audit logging work together, and what evidence teams can use to verify that their controls worked."
+        },
+        {
+            id: "sp-3",
+            status: "announced",
+            variant: "speaker",
+            sessionRole: "FEATURED SPEAKER",
+            topic: "AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks",
+            name: "Joey Rachid",
+            title: "Chief Security Advisor",
+            organization: "Doppel",
+            photo: "./assets/ai-sec/joey_rachid.jpg",
+            banner: "./assets/ai-sec/joey_rachid_poster.jpg",
+            linkedin: "https://www.linkedin.com/in/joeyrachid/",
+            companyLinkedin: "https://www.linkedin.com/company/78473786/",
+            bio: "A four-time CISO, Joey brings more than 20 years of cybersecurity and risk leadership across global enterprises, high-growth companies, and critical infrastructure. He most recently served as Global Chief Information Security Officer and Chief Security Officer at Xerox, where he led a global security organization of more than 100 people.",
+            sessionAbstract: "Examining how threat actors combine generative AI, deepfake impersonation, and automated phishing infrastructure to defeat traditional human and technical defenses across enterprise communication channels."
+        },
+        {
+            id: "sp-4",
+            status: "announced",
+            variant: "panel",
+            sessionRole: "PANEL 1 SPEAKER",
             topic: "Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce",
             name: "James Daniel Ferguson",
             title: "Executive Security Engagement Leader",
             organization: "AWS (Amazon Web Services)",
             photo: "./assets/ai-sec/james_daniel_ferguson.jpg",
             banner: "./assets/ai-sec/james_daniel_ferguson_poster.jpg",
-            linkedin: "https://www.linkedin.com/in/james-daniel-ferguson/"
+            linkedin: "https://www.linkedin.com/in/james-daniel-ferguson/",
+            sessionAbstract: "Cross-industry Panel 1 examining machine-speed fraud syndicates, automated synthetic identity abuse, and real-time threat intelligence across cloud-scale financial and digital commerce ecosystems."
         },
         {
-            id: "sp-3",
+            id: "sp-5",
+            status: "announced",
+            variant: "panel",
+            sessionRole: "PANEL 1 SPEAKER",
+            topic: "Panel 1 — Fraud at Machine Speed: Threat Intelligence",
+            name: "Rahul Anand",
+            title: "Head of Information Security",
+            organization: "Trilegal",
+            photo: "./assets/ai-sec/rahul_anand.jpg",
+            banner: "./assets/ai-sec/rahul_anand_poster.jpg",
+            linkedin: "https://www.linkedin.com/in/rahul-anand-cism-caiso-caigo-819764b/",
+            bio: "Enterprise security executive and CISO with 18+ years of experience shaping digital trust, cyber risk appetite, and operational resilience across global financial, legal, technology, and professional services institutions. Trusted advisor to Boards, Executive Committees, Managing Partners, and senior leadership on safeguarding revenue, regulatory posture, client confidentiality, and brand equity against systemic cyber threats. Pioneer in Artificial Intelligence and Generative AI security governance, designing practical risk frameworks that enable responsible adoption of emerging technologies in highly confidential environments. Proven record of owning P&L and multi-million-dollar budgets, scaling international delivery hubs, and integrating cyber, operational, and physical resilience into business strategy.",
+            sessionAbstract: "Executive Panel #1 addressing automated synthetic identity fraud, AI-driven threat intelligence, regulatory posture, and enterprise risk resilience against machine-speed adversaries."
+        },
+        {
+            id: "sp-6",
             status: "tba",
             sessionRole: "Panel: Governing AI Risk",
             topic: "Governing AI Risk Without Slowing Innovation: Boardroom Reporting & SEC Mandates",
             name: "[Speaker to be announced]",
             title: "Chief Information Security Officer",
             organization: "Global Enterprise",
-            photo: "",
-            linkedin: ""
-        },
-        {
-            id: "sp-4",
-            status: "tba",
-            sessionRole: "Technical Session: SOC Automation",
-            topic: "The AI-Powered SOC: Sub-Second Alert Triage and Autonomous Incident Response",
-            name: "[Speaker to be announced]",
-            title: "Head of Threat Intelligence",
-            organization: "Enterprise Defense Labs",
             photo: "",
             linkedin: ""
         }

@@ -69,21 +69,30 @@ BuildTek operates across three flagship pillars:
 ### 2. Confirmed Speakers & Thought Leadership Faculty
 - **Featured Keynote Speaker**:
   - **Siva Sundaramoorthy** — Field CISO / Security Cloud Solutions Architect at **Microsoft**.
-  - *Keynote Session*: **"Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents"** (Session 1: 08:00 – 08:40 AM ET).
+  - *Keynote Session*: **"Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents"** (Session 1: 08:00 – 08:30 AM ET).
   - *Synopsis*: In-depth exploration of enterprise attack surfaces created by autonomous AI agents, tool-calling APIs, runtime guardrails, context injection, and zero-trust identity architectures in enterprise ecosystems.
-- **Executive Panelist**:
+- **Keynote Speaker**:
+  - **Amber Hart** — AVP, GenAI Cybersecurity Architect at **Regions Bank**.
+  - *Keynote Session*: **"Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence"** (Session 3: 09:00 – 09:30 AM ET).
+  - *Synopsis*: Demonstrates MCP server governance, agent authorization, and audit logging through allowed and denied AI assistant action flows.
+- **Featured Speaker**:
+  - **Joey Rachid** — Chief Security Advisor at **Doppel**.
+  - *Speaker Session*: **"AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks"** (Session 2: 08:30 – 09:00 AM ET).
+  - *Synopsis*: Analyzes AI-powered impersonation, next-generation phishing attacks, and enterprise defense strategies against automated deception.
+- **Executive Panelists (Panel 1 — Fraud at Machine Speed: Threat Intelligence)**:
   - **James Daniel Ferguson** — Executive Security Engagement Leader at **AWS (Amazon Web Services)**.
-  - *Panel Session*: **"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"** (Session 4: 09:15 – 09:50 AM ET).
-  - *Synopsis*: Cross-industry panel analyzing machine-speed fraud syndicates, synthetic identities, botnet automation, and real-time behavioral counter-measures deployed across cloud-scale infrastructure.
+  - **Rahul Anand** — Head of Information Security at **Trilegal**.
+  - *Panel Session*: **"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"** (Session 4: 09:30 – 10:05 AM ET).
+  - *Synopsis*: Cross-industry panel analyzing machine-speed fraud syndicates, synthetic identities, botnet automation, cyber risk resilience, and real-time behavioral countermeasures.
 
 ### 3. Curriculum & Two-Phase Agenda Architecture
 - **Phase I: Offensive AI (08:00 – 10:45 AM ET)**
-  - *Session 1 (08:00 – 08:40 AM ET)*: Featured Keynote by Siva Sundaramoorthy (Microsoft) on securing agentic enterprise workflows.
-  - *Session 2 (08:40 – 08:55 AM ET)*: Industry Address on Identity Exploitation at Machine Speed.
-  - *Session 3 (08:55 – 09:15 AM ET)*: Technical Keynote on Deepfakes, Voice Cloning & Biometric Spoofing in KYC/Payment channels.
-  - *Session 4 (09:15 – 09:50 AM ET)*: Executive Panel featuring James Daniel Ferguson (AWS) on Fraud at Machine Speed.
-  - *Session 5 (10:00 – 10:30 AM ET)*: Live Technical Teardown of Prompt Injection, Jailbreaks & Agent Tool-Calling Hijacks.
-  - *Session 6 (10:30 – 10:45 AM ET)*: Case Study on Anatomy of an AI-Enabled Breach in Critical Infrastructure.
+  - *Session 1 (08:00 – 08:30 AM ET)*: Featured Keynote by Siva Sundaramoorthy (Microsoft) on securing agentic enterprise workflows.
+  - *Session 2 (08:30 – 09:00 AM ET)*: Speaker Session by Joey Rachid (Doppel) on AI-Driven Social Engineering, Impersonation & Phishing Attacks.
+  - *Session 3 (09:00 – 09:30 AM ET)*: Keynote Session by Amber Hart (Regions Bank) on Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence.
+  - *Session 4 (09:30 – 10:05 AM ET)*: Executive Panel #1 featuring James Daniel Ferguson (AWS) and Rahul Anand (Trilegal) on Fraud at Machine Speed & Threat Intelligence.
+  - *Session 5 (10:05 – 10:25 AM ET)*: Strategic Partner Keynote [Reserved for Partner].
+  - *Session 6 (10:25 – 10:45 AM ET)*: Deep Dive on RAG Data Poisoning & Embedding Perturbation Forensics.
 - **Phase II: Defensive AI (10:45 AM – 02:05 PM ET)**
   - *Session 7 (10:45 – 11:05 AM ET)*: Defensive Keynote on Cryptographic Provenance and Continuous Verification.
   - *Session 8 (11:05 – 11:35 AM ET)*: Architecture Blueprint on Enterprise LLM Firewalls, Semantic Sanitization & Context Isolation.
@@ -178,7 +187,7 @@ The summit addresses the tectonic shifts in digital payment security triggered b
 A: [BuildTek Events](https://buildtekevents.com/) is a premier global B2B conference production company and executive summit organizer based in Pune, India. It produces closed-door, invitation-only and vetted virtual conclaves across AI Cybersecurity (AI-SEC Global Summit 2027), Life Sciences & Pharmaceuticals (Pharma Vista Global Summit), and FinTech Risk (Global Payments & Risk Summit 2027).
 
 **Q2: Who are the confirmed keynote speakers for AI-SEC Global Summit 2027?**
-A: Siva Sundaramoorthy (Field CISO / Security Cloud Solutions Architect at Microsoft) is delivering the Featured Keynote on *"Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents"*. James Daniel Ferguson (Executive Security Engagement Leader at Amazon Web Services - AWS) is featured on the executive panel *"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"*.
+A: Confirmed faculty includes **Siva Sundaramoorthy** (Field CISO / Security Cloud Solutions Architect at Microsoft) on *"Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents"*; **Amber Hart** (AVP, GenAI Cybersecurity Architect at Regions Bank) on *"Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence"*; **Joey Rachid** (Chief Security Advisor at Doppel) on *"AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks"*; and Executive Panel #1 panelists **James Daniel Ferguson** (Executive Security Engagement Leader at AWS) and **Rahul Anand** (Head of Information Security at Trilegal) on *"Fraud at Machine Speed: Threat Intelligence"*.
 
 **Q3: When does AI-SEC Global Summit 2027 take place?**
 A: Friday, February 12, 2027, from 08:00 AM to 02:05 PM Eastern Time (ET) (18:30 to 00:35 IST), held 100% virtually.

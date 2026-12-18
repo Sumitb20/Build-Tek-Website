@@ -61,7 +61,7 @@
         try {
             const savedUtms = JSON.parse(sessionStorage.getItem('aisec_utm_params') || '{}');
             Object.assign(eventParams, savedUtms);
-        } catch (e) {}
+        } catch (e) { }
 
         // Google Analytics 4
         if (typeof window.gtag === 'function') {
@@ -290,7 +290,7 @@
                         break;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             selectEl.addEventListener('change', (e) => {
                 syncTimezoneSelectors(e.target.value);
@@ -306,7 +306,7 @@
         const calTitle = encodeURIComponent("AI-Sec Global Summit 2027");
         const calDesc = encodeURIComponent("AI-Sec Global Summit 2027 — Premier virtual summit for CISOs and security architects examining adversarial AI exploitation, LLM red teaming, and autonomous SOC defense.\n\nVirtual Summit Portal: https://buildtekevents.com/aisecsummit.html\nAccess Credentials: Sent upon registration verification.");
         const calLoc = encodeURIComponent("Virtual Global Broadcast (https://buildtekevents.com/aisecsummit.html)");
-        
+
         // 2027-02-12 13:00:00 UTC to 2027-02-12 19:05:00 UTC
         const calStartISO = "20270212T130000Z";
         const calEndISO = "20270212T190500Z";
@@ -336,7 +336,7 @@
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 window.aiSecTrack('add_to_calendar_click', { calendar_type: 'ics_download' });
-                
+
                 const icsContent = [
                     'BEGIN:VCALENDAR',
                     'VERSION:2.0',
@@ -370,26 +370,118 @@
         // 06 — STAGED-REVEAL SPEAKER GRID (TASK 1.3)
         // ==========================================================================
         const speakersContainer = document.getElementById('speakers-dynamic-grid');
+        const SPEAKER_THEMES = {
+            keynote: {
+                tagStyle: 'background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);',
+                roleColor: '#00f0ff'
+            },
+            speaker: {
+                tagStyle: 'background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);',
+                roleColor: '#a78bfa'
+            },
+            panel: {
+                tagStyle: 'background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.4);',
+                roleColor: '#fbbf24'
+            }
+        };
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+        const speakerModal = document.getElementById('speaker-bio-modal');
+        function openSpeakerModal(spId) {
+            if (!speakerModal || !CFG.speakers) return;
+            const sp = CFG.speakers.find(item => item.id === spId);
+            if (!sp) return;
+            const elPhoto = document.getElementById('speaker-modal-photo');
+            const elTag = document.getElementById('speaker-modal-tag');
+            const elName = document.getElementById('speaker-modal-name');
+            const elRole = document.getElementById('speaker-modal-role');
+            const elTopicWrap = document.getElementById('speaker-modal-topic-wrap');
+            const elTopicTitle = document.getElementById('speaker-modal-topic-title');
+            const elAbstract = document.getElementById('speaker-modal-abstract');
+            const elBioWrap = document.getElementById('speaker-modal-bio-wrap');
+            const elBio = document.getElementById('speaker-modal-bio');
+            const elLi = document.getElementById('speaker-modal-linkedin');
+            const elCoLi = document.getElementById('speaker-modal-company-li');
+            const elPoster = document.getElementById('speaker-modal-poster');
+
+            if (elPhoto) {
+                elPhoto.src = sp.photo || '';
+                elPhoto.alt = sp.name || '';
+                elPhoto.style.display = sp.photo ? 'block' : 'none';
+            }
+            if (elTag) elTag.textContent = sp.sessionRole || 'CONFIRMED FACULTY';
+            if (elName) elName.textContent = sp.name || '';
+            if (elRole) elRole.textContent = `${sp.title || ''}${sp.organization ? ', ' + sp.organization : ''}`;
+            if (elTopicTitle) elTopicTitle.textContent = sp.topic || '';
+            if (elAbstract) {
+                elAbstract.textContent = sp.sessionAbstract || '';
+                elAbstract.style.display = sp.sessionAbstract ? 'block' : 'none';
+            }
+            if (elTopicWrap) elTopicWrap.style.display = (sp.topic || sp.sessionAbstract) ? 'block' : 'none';
+            if (elBio && elBioWrap) {
+                elBio.textContent = sp.bio || '';
+                elBioWrap.style.display = sp.bio ? 'block' : 'none';
+            }
+            if (elLi) {
+                elLi.href = sp.linkedin || '#';
+                elLi.style.display = sp.linkedin ? 'inline-flex' : 'none';
+            }
+            if (elCoLi) {
+                elCoLi.href = sp.companyLinkedin || '#';
+                elCoLi.textContent = `${sp.organization || 'Company'} LinkedIn`;
+                elCoLi.style.display = sp.companyLinkedin ? 'inline-flex' : 'none';
+            }
+            if (elPoster) {
+                elPoster.href = sp.banner || '#';
+                elPoster.style.display = sp.banner ? 'inline-flex' : 'none';
+            }
+            speakerModal.classList.add('active');
+            speakerModal.setAttribute('aria-hidden', 'false');
+            window.aiSecTrack('speaker_bio_opened', { speaker_name: sp.name });
+        }
+        if (speakerModal) {
+            const closeBtn = document.getElementById('close-speaker-bio-modal');
+            const closeModal = () => {
+                speakerModal.classList.remove('active');
+                speakerModal.setAttribute('aria-hidden', 'true');
+            };
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            speakerModal.addEventListener('click', (e) => {
+                if (e.target === speakerModal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && speakerModal.classList.contains('active')) closeModal();
+            });
+        }
         if (speakersContainer && CFG.speakers && CFG.speakers.length > 0) {
             speakersContainer.innerHTML = CFG.speakers.map(sp => {
                 if (sp.status === 'announced' && sp.name) {
-                    const tagStyle = sp.organization && sp.organization.includes('Microsoft') 
-                        ? 'background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);'
-                        : 'background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.4);';
+                    const theme = SPEAKER_THEMES[sp.variant] || SPEAKER_THEMES.panel;
+                    const safeName = escapeHtml(sp.name);
+                    const safeTitle = escapeHtml(sp.title);
+                    const safeOrg = escapeHtml(sp.organization);
+                    const safeTopic = escapeHtml(sp.topic);
+                    const safeRoleTag = escapeHtml(sp.sessionRole || 'CONFIRMED FACULTY');
+                    const topicLabel = sp.variant === 'keynote' ? 'Keynote Session' : (sp.variant === 'panel' ? 'Executive Panel' : 'Speaker Session');
+                    const hasProfileDetails = Boolean(sp.bio || sp.sessionAbstract || sp.banner);
                     return `
                         <div class="speaker-card speaker-announced">
                             <div class="speaker-avatar">
-                                ${sp.photo ? `<img src="${sp.photo}" alt="${sp.name}" width="88" height="88" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 50%; display: block;">` : `<div class="avatar-placeholder">${sp.name.charAt(0)}</div>`}
+                                ${sp.photo ? `<img src="${escapeHtml(sp.photo)}" alt="${safeName} - ${safeTitle} ${safeOrg}" width="104" height="104" loading="lazy" decoding="async">` : `<div class="avatar-placeholder">${safeName.charAt(0)}</div>`}
                             </div>
-                            <span class="speaker-announced-tag" style="${tagStyle}">${sp.sessionRole || 'CONFIRMED FACULTY'}</span>
-                            <h4 style="font-size: 1.25rem; margin: 0.5rem 0 0.2rem; color: #fff;">${sp.name}</h4>
-                            <span class="speaker-role" style="color: #00f0ff; font-weight: 500;">${sp.title}, <strong>${sp.organization}</strong></span>
-                            <p class="speaker-topic" style="margin-top: 0.6rem; font-size: 0.88rem; color: #cbd5e1;"><strong>Topic:</strong> ${sp.topic}</p>
-                            ${sp.linkedin ? `
-                                <a href="${sp.linkedin}" target="_blank" rel="noopener noreferrer" class="speaker-li-link" aria-label="${sp.name} LinkedIn Profile" style="margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 4px; color: #00f0ff; font-size: 0.8rem;">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                                    <span>LinkedIn</span>
-                                </a>` : ''}
+                            <span class="speaker-announced-tag" style="${theme.tagStyle}">${safeRoleTag}</span>
+                            <h3>${safeName}</h3>
+                            <span class="speaker-role" style="color: ${theme.roleColor}; font-weight: 500;">${safeTitle}, <strong>${safeOrg}</strong></span>
+                            <p class="speaker-topic"><strong>${topicLabel}:</strong> ${safeTopic}</p>
+                            <div class="speaker-card-actions">
+                                ${hasProfileDetails ? `<button type="button" class="speaker-bio-btn" data-speaker-id="${escapeHtml(sp.id)}">Profile &amp; Bio</button>` : ''}
+                                ${sp.linkedin ? `
+                                    <a href="${escapeHtml(sp.linkedin)}" target="_blank" rel="noopener noreferrer" class="speaker-li-link" aria-label="${safeName} LinkedIn Profile">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                        <span>LinkedIn</span>
+                                    </a>` : ''}
+                            </div>
                         </div>
                     `;
                 } else {
@@ -399,13 +491,19 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             </div>
                             <span class="speaker-tba-tag">CONFIRMATION PENDING</span>
-                            <h4>${sp.sessionRole}</h4>
+                            <h4>${escapeHtml(sp.sessionRole)}</h4>
                             <span class="speaker-role">Speaker announcing soon</span>
-                            <p class="speaker-topic"><em>${sp.topic}</em></p>
+                            <p class="speaker-topic"><em>${escapeHtml(sp.topic)}</em></p>
                         </div>
                     `;
                 }
             }).join('');
+            speakersContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.speaker-bio-btn');
+                if (btn && btn.dataset.speakerId) {
+                    openSpeakerModal(btn.dataset.speakerId);
+                }
+            });
         }
 
         // ==========================================================================
@@ -415,7 +513,7 @@
         const logoWallSection = document.getElementById('delegates-logo-section');
         if (logoWallContainer && CFG.attendeeCompanies) {
             const confirmedCompanies = CFG.attendeeCompanies.filter(c => c.confirmed === true);
-            
+
             if (confirmedCompanies.length > 0) {
                 logoWallContainer.innerHTML = confirmedCompanies.map(c => `
                     <div class="company-logo-card" title="${c.name}" style="padding: 12px 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(0,240,255,0.25); border-radius: 8px; display: inline-flex; align-items: center; gap: 10px;">
@@ -449,8 +547,8 @@
         if (CFG.claims) {
             if (CFG.claims.cisoConfirmedCount) {
                 if (cisoMetricVal) cisoMetricVal.textContent = CFG.claims.cisoConfirmedCount;
-                if (cisoMetricLbl) cisoMetricLbl.textContent = "REGISTERED CISOs & C-SUITE";
-                if (cisoMetricDesc) cisoMetricDesc.textContent = "Confirmed enterprise Chief Information Security Officers.";
+                if (cisoMetricLbl) cisoMetricLbl.textContent = "CONFIRMED SPEAKERS & FACULTY";
+                if (cisoMetricDesc) cisoMetricDesc.textContent = "Confirmed enterprise CISOs, cybersecurity architects, and security advisors.";
             } else {
                 if (cisoMetricVal) cisoMetricVal.textContent = (CFG.claims.targetCISOs || 50) + "+";
                 if (cisoMetricLbl) cisoMetricLbl.textContent = "TARGET CISO ATTENDANCE";
@@ -526,7 +624,7 @@
                     method: 'POST',
                     body: formData,
                     headers: { 'Accept': 'application/json' }
-                }).catch(() => {});
+                }).catch(() => { });
 
                 if (magnetSuccess) {
                     magnetForm.style.display = 'none';
@@ -632,7 +730,7 @@
                 } else if (consent === 'granted') {
                     activatePixels();
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function activatePixels() {
@@ -641,11 +739,15 @@
             if (CFG.tracking && CFG.tracking.metaPixelId && !window.metaPixelActive) {
                 window.metaPixelActive = true;
                 /* Meta Pixel Snippet */
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-                n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-                n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-                t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-                document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                !function (f, b, e, v, n, t, s) {
+                    if (f.fbq) return; n = f.fbq = function () {
+                        n.callMethod ?
+                            n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    }; if (!f._fbq) f._fbq = n;
+                    n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+                    t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+                }(window,
+                    document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
                 window.fbq('init', CFG.tracking.metaPixelId);
                 window.fbq('track', 'PageView');
             }
@@ -654,20 +756,23 @@
                 window.liPixelActive = true;
                 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
                 window._linkedin_data_partner_ids.push(CFG.tracking.linkedInPartnerId);
-                (function(l) {
-                if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-                window.lintrk.q=[]}
-                var s = document.getElementsByTagName("script")[0];
-                var b = document.createElement("script");
-                b.type = "text/javascript";b.async = true;
-                b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-                s.parentNode.insertBefore(b, s);})(window.lintrk);
+                (function (l) {
+                    if (!l) {
+                        window.lintrk = function (a, b) { window.lintrk.q.push([a, b]) };
+                        window.lintrk.q = []
+                    }
+                    var s = document.getElementsByTagName("script")[0];
+                    var b = document.createElement("script");
+                    b.type = "text/javascript"; b.async = true;
+                    b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+                    s.parentNode.insertBefore(b, s);
+                })(window.lintrk);
             }
         }
 
         if (btnAcceptConsent) {
             btnAcceptConsent.addEventListener('click', () => {
-                try { localStorage.setItem(consentKey, 'granted'); } catch (e) {}
+                try { localStorage.setItem(consentKey, 'granted'); } catch (e) { }
                 if (consentBanner) consentBanner.style.display = 'none';
                 activatePixels();
                 window.aiSecTrack('cookie_consent_granted');
@@ -676,7 +781,7 @@
 
         if (btnDeclineConsent) {
             btnDeclineConsent.addEventListener('click', () => {
-                try { localStorage.setItem(consentKey, 'declined'); } catch (e) {}
+                try { localStorage.setItem(consentKey, 'declined'); } catch (e) { }
                 if (consentBanner) consentBanner.style.display = 'none';
                 window.hasAdConsent = false;
                 window.aiSecTrack('cookie_consent_declined');
