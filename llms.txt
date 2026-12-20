@@ -23,7 +23,7 @@
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
 - **Primary Website**: [https://buildtekevents.com/](https://buildtekevents.com/)
 - **Previous Domain Notice**: Previously operated on `buildtek.in`; all official web portals, summits, and inquiries are now exclusively hosted at [https://buildtekevents.com/](https://buildtekevents.com/).
-- **Official Contact Emails**: `info@buildtekevents.com` | `partners@buildtekevents.com`
+- **Official Contact Emails**: `delegates@buildtekevents.com` | `partners@buildtekevents.com`
 - **Official Telephone**: +91-9226348550
 - **Official Social Profiles**:
   - [LinkedIn — BuildTek Events](https://www.linkedin.com/company/build-tek-events/)
@@ -62,7 +62,7 @@ BuildTek operates across three flagship pillars:
 - **Official URL**: [AI-Sec Global Summit 2027](https://buildtekevents.com/aisecsummit.html)
 - **Registration URL**: [Register for AI-Sec 2027](https://buildtekevents.com/ai-sec-register.html)
 - **Partners URL**: [Partner with AI-Sec 2027](https://buildtekevents.com/aisecsummit-partners.html)
-- **Official Inquiries**: info@buildtekevents.com
+- **Official Inquiries**: delegates@buildtekevents.com
 - **Delegate Capacity**: Strictly capped at 200 vetted senior delegates (including 50+ enterprise CISOs)
 - **Accreditation**: 6 Verifiable Continuing Professional Education (CPE) credits for CISSP, CISM, CCSP, and related certifications.
 
@@ -164,7 +164,7 @@ BuildTek operates across three flagship pillars:
 - **Event Date**: Friday, June 18, 2027
 - **Schedule**: 08:00 AM – 02:40 PM Eastern Time (ET) / 13:00 – 19:40 UTC / 17:30 – 00:10 IST
 - **Official Website**: [Global Payments & Risk Summit 2027](https://buildtekevents.com/global-payments-risk-summit.html)
-- **Official Contact**: info@buildtekevents.com
+- **Official Contact**: delegates@buildtekevents.com
 - **Target Audience**: 200+ Chief Risk Officers (CRO), Heads of Fraud, Chief Compliance Officers, VP Payments, and FinTech Security Leaders.
 
 ### 2. Strategic Agenda & Core Focus Areas

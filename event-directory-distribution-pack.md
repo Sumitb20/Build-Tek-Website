@@ -26,7 +26,7 @@ Use this verified document to distribute the official summit listing to internat
   - 30-Day On-Demand Replay Portal
   - International Virtual Participation
 - **Pass Tiers:** Standard Virtual Pass ($199 USD), Executive Delegate Pass ($399 USD), Solution Provider Pass ($999 USD).
-- **Official Inquiries:** `info@buildtekevents.com` | WhatsApp: `+91 9226348550`
+- **Official Inquiries:** `delegates@buildtekevents.com` | WhatsApp: `+91 9226348550`
 
 ---
 
@@ -88,7 +88,7 @@ Use this verified document to distribute the official summit listing to internat
 > **Official Summit Information:**  
 > Website: [https://buildtekevents.com/aisecsummit.html](https://buildtekevents.com/aisecsummit.html)  
 > Delegate Registration: [https://buildtekevents.com/ai-sec-register.html](https://buildtekevents.com/ai-sec-register.html)  
-> Email: info@buildtekevents.com
+> Email: delegates@buildtekevents.com
 
 ---
 

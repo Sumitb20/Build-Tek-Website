@@ -5,7 +5,7 @@
 - **Official Domain**: https://buildtekevents.com
 - **Previous Domain**: Previously operated on buildtek.in; all official portals, summits, and pages now permanently resolve on https://buildtekevents.com.
 - **Headquarters**: 103, 4 Star City, Hinjewadi Phase 1, Rajiv Gandhi Infotech Park, Pune, Maharashtra 411057, India
-- **Email**: info@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
+- **Email**: delegates@buildtekevents.com | partners@buildtekevents.com | delegates@pharmavistaglobal.com
 - **Phone**: +91-9226348550
 - **Official Social Profiles**:
   - LinkedIn: https://www.linkedin.com/company/build-tek-events/

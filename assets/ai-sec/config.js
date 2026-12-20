@@ -23,7 +23,7 @@ window.AI_SEC_CONFIG = {
         locationUrl: "https://buildtekevents.com/aisecsummit.html",
         organizerName: "Build Tek Events",
         organizerUrl: "https://buildtekevents.com/",
-        contactEmail: "info@buildtekevents.com",
+        contactEmail: "delegates@buildtekevents.com",
         partnersEmail: "partners@buildtekevents.com", // [TO BE CONFIRMED: Dedicated partners email or info@buildtekevents.com]
         whatsappNumber: "+91 9226348550",
         whatsappLink: "https://wa.me/919226348550?text=Hi%20BuildTek!%20I'm%20inquiring%20about%20the%20AI-Sec%20Global%20Summit%202027.",
