@@ -243,11 +243,11 @@
                     phaseRtHours.textContent = `${timeFormatter.format(rtStart)} – ${endStr}`;
                 }
 
-                // 7. Networking Break (16:50 UTC - 17:20 UTC)
+                // 7. Networking Break (14:45 UTC - 14:55 UTC)
                 if (breakHours) {
-                    const bStart = new Date('2027-02-12T16:50:00Z');
-                    const bEnd = new Date('2027-02-12T17:20:00Z');
-                    breakHours.textContent = `${timeFormatter.format(bStart)} – ${timeFormatterWithTz.format(bEnd)} (30 Mins):`;
+                    const bStart = new Date('2027-02-12T14:45:00Z');
+                    const bEnd = new Date('2027-02-12T14:55:00Z');
+                    breakHours.textContent = `${timeFormatter.format(bStart)} – ${timeFormatterWithTz.format(bEnd)} (10 Mins):`;
                 }
 
                 // 8. Individual Session Cards with [data-start] and [data-end]

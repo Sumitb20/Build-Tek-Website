@@ -79,52 +79,55 @@ Unlike broad consumer trade shows or sales-pitch webinars, every BuildTek concla
    - **Bio**: Enterprise security executive and CISO with 18+ years of experience shaping digital trust, cyber risk appetite, operational resilience, and AI/Generative AI security governance across global financial, legal, technology, and professional services institutions.
 
 ### 2.3 Complete Timetable & Session Syllabi
-- **08:00 – 08:30 AM ET | Session 1: Featured Keynote**
+- **08:00 – 08:30 AM ET | Session 1: Opening Keynote**
   - *Title*: Securing the Agentic Enterprise: Identity, Data, and Runtime Controls for AI Agents
   - *Speaker*: Siva Sundaramoorthy (Field CISO / Security Cloud Solutions Architect, Microsoft)
-  - *Focus*: Autonomous agent attack surfaces, tool-calling execution sandboxes, agentic IAM, and runtime telemetry.
-- **08:30 – 09:00 AM ET | Session 2: Speaker Session**
+  - *Focus*: Offensive AI exposure in autonomous agents, tool-calling execution sandboxes, agentic IAM, and runtime telemetry.
+- **08:30 – 08:50 AM ET | Session 2: Strategic Partner Session #1**
+  - *Title*: How Adversaries Exploit Identity at Scale [Reserved for Partner]
+  - *Focus*: Machine-speed credential stuffing, synthetic profile generation, and enterprise identity trust.
+- **08:50 – 09:15 AM ET | Session 3: Keynote Session**
   - *Title*: AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks
   - *Speaker*: Joey Rachid (Chief Security Advisor, Doppel)
-  - *Focus*: Generative AI impersonation, automated phishing campaigns, voice/video deception, and next-gen social engineering defense.
-- **09:00 – 09:30 AM ET | Session 3: Keynote Session**
+  - *Focus*: Generative AI impersonation, deepfakes, voice cloning, automated phishing campaigns, and enterprise social engineering defense.
+- **09:15 – 09:45 AM ET | Session 4: Panel Discussion (Panel 1)**
+  - *Title*: Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce
+  - *Featured Panelists*: James Daniel Ferguson (Executive Security Engagement Leader, AWS) and Rahul Anand (Head of Information Security, Trilegal)
+  - *Focus*: Adversary LLM infrastructure, synthetic identity fraud mitigation, C2 channels, cyber risk resilience, and cross-institutional threat intelligence.
+- **09:45 – 09:55 AM ET | Session 5: Break / Vendor Spotlight**
+  - *Title*: Virtual Coffee Break & Interactive Chat Polls
+  - *Focus*: Open networking, live audience polling, and vendor spotlight.
+- **09:55 – 10:25 AM ET | Session 6: Technical Teardown**
+  - *Title*: Prompt Injection & Agent Abuse in Production
+  - *Focus*: Direct, indirect, and multimodal prompt injection vectors; RAG context poisoning; weaponizing agent tool-calling.
+- **10:25 – 10:45 AM ET | Session 7: Case Study**
+  - *Title*: Anatomy of an AI-Enabled Breach in Critical Supply Chains
+  - *Focus*: A CISO's first-hand account of detection, containment, third-party vendor blast radius, and recovery protocols.
+- **10:45 – 11:05 AM ET | Session 8: Strategic Partner Session #2 (Marquee Slot)**
+  - *Title*: From Detection to Trust: Rethinking Identity Verification for the AI Era [Reserved for Founding Partner]
+  - *Focus*: Cryptographic provenance, multi-factor attestation, and continuous risk assessment at the Offensive → Defensive pivot.
+- **11:05 – 11:35 AM ET | Session 9: Keynote Session**
   - *Title*: Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence
   - *Speaker*: Amber Hart (AVP, GenAI Cybersecurity Architect, Regions Bank)
   - *Focus*: Model Context Protocol (MCP) server governance, agent authorization, allowed vs. denied action flows, and cryptographic audit logging.
-- **09:30 – 10:05 AM ET | Session 4: Executive Panel #1**
-  - *Title*: Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce
-  - *Featured Panelists*: James Daniel Ferguson (Executive Security Engagement Leader, AWS) and Rahul Anand (Head of Information Security, Trilegal)
-  - *Focus*: Botnet-coordinated LLM attacks, synthetic identity fraud mitigation, cyber risk resilience, and cross-institutional threat intelligence.
-- **10:05 – 10:25 AM ET | Session 5: Strategic Partner Keynote [Reserved for Partner]**
-  - *Title*: Strategic Partner Keynote
-  - *Focus*: Enterprise model inspection, token filtering, and runtime guardrails.
-- **10:25 – 10:45 AM ET | Session 6: Deep Dive**
-  - *Title*: RAG Data Poisoning & Embedding Perturbation Forensics
-  - *Focus*: Retrieval-augmented knowledge base hardening and backdoor query prevention.
-- **10:45 – 11:05 AM ET | Session 7: Defensive Pivot Keynote**
-  - *Title*: From Detection to Trust: Identity Verification in the AI Era
-  - *Focus*: Cryptographic provenance, multi-factor attestation, and continuous risk assessment.
-- **11:05 – 11:35 AM ET | Session 8: Technical Keynote**
-  - *Title*: Securing AI: The Enterprise Architecture Blueprint
-  - *Focus*: Input/output firewalls for LLMs, semantic sanitization, and model weight protection.
-- **11:35 – 12:00 PM ET | Session 9: Technical Teardown**
+- **11:35 AM – 12:00 PM ET | Session 10: Technical Teardown**
   - *Title*: Securing LLMs & RAG Pipelines in Production
-  - *Focus*: Vector database access controls, tenant isolation, and embeddings poisoning prevention.
-- **12:00 – 12:20 PM ET | Session 10: Partner Session**
-  - *Title*: Operationalizing AI Governance: Lessons from the Field
-  - *Focus*: Implementing NIST AI RMF, ISO 42001, and shadow AI visibility.
-- **12:20 – 12:45 PM ET | Session 11: CISO Executive Panel**
-  - *Title*: Governing AI Risk Without Slowing Innovation: Compliance, Board Reporting & SEC Mandates
-  - *Focus*: Board-level cyber risk quantification and regulatory compliance under EU AI Act and SEC rules.
-- **12:45 – 01:10 PM ET | Session 12: Technical Teardown**
-  - *Title*: The AI-Powered Autonomous SOC: Automated Triage at Scale
-  - *Focus*: Sub-second alert enrichment, autonomous correlation, and tier-1 SOC automation.
-- **01:10 – 01:25 PM ET | Session 13: Closing Keynote**
-  - *Title*: The 2027–2028 Cyber Horizon & Interactive Q&A
-  - *Focus*: Predictive forecast on quantum-AI intersections, autonomous malware, and defense strategies.
-- **01:25 – 02:05 PM ET | Session 14: VIP Session**
-  - *Title*: Closed-Door CISO Roundtable (Chatham House Rule)
-  - *Focus*: Off-the-record strategic exchange for 50+ enterprise CISOs.
+  - *Focus*: Context isolation, vector database security, model firewalls, and output alignment guardrails.
+- **12:00 – 12:20 PM ET | Session 11: Strategic Partner Session #3**
+  - *Title*: Operationalizing AI Governance: Lessons from the Field [Reserved for Partner]
+  - *Focus*: Implementing NIST AI RMF, ISO 42001, and enterprise operational governance rollout.
+- **12:20 – 12:45 PM ET | Session 12: Executive Panel #2**
+  - *Title*: Governing AI Risk Without Slowing Innovation: Compliance, Board Reporting & Regulatory Frameworks
+  - *Focus*: Risk management frameworks, regulatory compliance under EU AI Act and SEC rules, board reporting, and shadow AI governance.
+- **12:45 – 01:10 PM ET | Session 13: Technical Teardown**
+  - *Title*: The AI-Powered SOC: Automated Triage at Scale
+  - *Focus*: Deploying AI agents for automated alert triage, context enrichment, and sub-second incident containment.
+- **01:10 – 01:25 PM ET | Session 14: Closing Session**
+  - *Title*: The Next 18 Months: 2027–2028 Cyber Horizon & Interactive Q&A
+  - *Focus*: Strategic roadmap and live interactive Q&A on future offensive AI, defense automation, and global regulation.
+- **01:25 – 02:05 PM ET | Session 15: Closed-Door CISO Roundtable**
+  - *Title*: Closed-Door CISO Roundtable (Executive Pass Only, Private VIP Room)
+  - *Focus*: Off-the-record peer debriefs for 50+ enterprise CISOs under the Chatham House Rule.
 
 ### 2.4 Official Partners
 - **CyberTorch** — Strategic Cybersecurity Partner (https://cybertorch.in)

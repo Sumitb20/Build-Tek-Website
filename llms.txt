@@ -73,35 +73,36 @@ BuildTek operates across three flagship pillars:
   - *Synopsis*: In-depth exploration of enterprise attack surfaces created by autonomous AI agents, tool-calling APIs, runtime guardrails, context injection, and zero-trust identity architectures in enterprise ecosystems.
 - **Keynote Speaker**:
   - **Amber Hart** — AVP, GenAI Cybersecurity Architect at **Regions Bank**.
-  - *Keynote Session*: **"Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence"** (Session 3: 09:00 – 09:30 AM ET).
+  - *Keynote Session*: **"Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence"** (Session 9: 11:05 – 11:35 AM ET).
   - *Synopsis*: Demonstrates MCP server governance, agent authorization, and audit logging through allowed and denied AI assistant action flows.
 - **Featured Speaker**:
   - **Joey Rachid** — Chief Security Advisor at **Doppel**.
-  - *Speaker Session*: **"AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks"** (Session 2: 08:30 – 09:00 AM ET).
+  - *Speaker Session*: **"AI-Driven Social Engineering: The Next Generation of Impersonation and Phishing Attacks"** (Session 3: 08:50 – 09:15 AM ET).
   - *Synopsis*: Analyzes AI-powered impersonation, next-generation phishing attacks, and enterprise defense strategies against automated deception.
 - **Executive Panelists (Panel 1 — Fraud at Machine Speed: Threat Intelligence)**:
   - **James Daniel Ferguson** — Executive Security Engagement Leader at **AWS (Amazon Web Services)**.
   - **Rahul Anand** — Head of Information Security at **Trilegal**.
-  - *Panel Session*: **"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"** (Session 4: 09:30 – 10:05 AM ET).
+  - *Panel Session*: **"Fraud at Machine Speed: Threat Intelligence from the Frontlines of Financial Crime & Digital Commerce"** (Session 4: 09:15 – 09:45 AM ET).
   - *Synopsis*: Cross-industry panel analyzing machine-speed fraud syndicates, synthetic identities, botnet automation, cyber risk resilience, and real-time behavioral countermeasures.
 
 ### 3. Curriculum & Two-Phase Agenda Architecture
 - **Phase I: Offensive AI (08:00 – 10:45 AM ET)**
-  - *Session 1 (08:00 – 08:30 AM ET)*: Featured Keynote by Siva Sundaramoorthy (Microsoft) on securing agentic enterprise workflows.
-  - *Session 2 (08:30 – 09:00 AM ET)*: Speaker Session by Joey Rachid (Doppel) on AI-Driven Social Engineering, Impersonation & Phishing Attacks.
-  - *Session 3 (09:00 – 09:30 AM ET)*: Keynote Session by Amber Hart (Regions Bank) on Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence.
-  - *Session 4 (09:30 – 10:05 AM ET)*: Executive Panel #1 featuring James Daniel Ferguson (AWS) and Rahul Anand (Trilegal) on Fraud at Machine Speed & Threat Intelligence.
-  - *Session 5 (10:05 – 10:25 AM ET)*: Strategic Partner Keynote [Reserved for Partner].
-  - *Session 6 (10:25 – 10:45 AM ET)*: Deep Dive on RAG Data Poisoning & Embedding Perturbation Forensics.
+  - *Session 1 (08:00 – 08:30 AM ET)*: Opening Keynote by Siva Sundaramoorthy (Microsoft) on securing agentic enterprise workflows.
+  - *Session 2 (08:30 – 08:50 AM ET)*: Strategic Partner Session #1 — How Adversaries Exploit Identity at Scale [Reserved for Partner].
+  - *Session 3 (08:50 – 09:15 AM ET)*: Keynote Session by Joey Rachid (Doppel) on AI-Driven Social Engineering, Impersonation & Phishing Attacks.
+  - *Session 4 (09:15 – 09:45 AM ET)*: Panel Discussion (Panel 1) featuring James Daniel Ferguson (AWS) and Rahul Anand (Trilegal) on Fraud at Machine Speed & Threat Intelligence.
+  - *Session 5 (09:45 – 09:55 AM ET)*: Virtual Coffee Break & Interactive Chat Polls.
+  - *Session 6 (09:55 – 10:25 AM ET)*: Technical Teardown on Prompt Injection & Agent Abuse in Production.
+  - *Session 7 (10:25 – 10:45 AM ET)*: Case Study on Anatomy of an AI-Enabled Breach in Critical Supply Chains.
 - **Phase II: Defensive AI (10:45 AM – 02:05 PM ET)**
-  - *Session 7 (10:45 – 11:05 AM ET)*: Defensive Keynote on Cryptographic Provenance and Continuous Verification.
-  - *Session 8 (11:05 – 11:35 AM ET)*: Architecture Blueprint on Enterprise LLM Firewalls, Semantic Sanitization & Context Isolation.
-  - *Session 9 (11:35 – 12:00 PM ET)*: Technical Teardown on Securing Vector Databases and RAG Pipeline Data Poisoning.
-  - *Session 10 (12:00 – 12:20 PM ET)*: Practical Implementation of NIST AI RMF, ISO 42001, and Shadow AI Audits.
-  - *Session 11 (12:20 – 12:45 PM ET)*: CISO Executive Panel on Governing AI Risk Without Halting Innovation (EU AI Act & SEC Disclosures).
-  - *Session 12 (12:45 – 13:10 PM ET)*: Autonomous SOC Deep Dive on Sub-Second Alert Triage and SIEM/SOAR Agent Automation.
-  - *Session 13 (13:10 – 13:25 PM ET)*: Closing Strategic Outlook on 2027–2028 Emerging Attack Horizons.
-  - *Session 14 (13:25 – 14:05 PM ET)*: Closed-Door CISO Roundtable (Strictly Chatham House Rule, 50+ CISOs).
+  - *Session 8 (10:45 – 11:05 AM ET)*: Strategic Partner Session #2 (Marquee Slot) — From Detection to Trust: Rethinking Identity Verification for the AI Era [Reserved for Founding Partner].
+  - *Session 9 (11:05 – 11:35 AM ET)*: Keynote Session by Amber Hart (Regions Bank) on Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence.
+  - *Session 10 (11:35 AM – 12:00 PM ET)*: Technical Teardown on Securing LLMs & RAG Pipelines in Production.
+  - *Session 11 (12:00 – 12:20 PM ET)*: Strategic Partner Session #3 — Operationalizing AI Governance: Lessons from the Field [Reserved for Partner].
+  - *Session 12 (12:20 – 12:45 PM ET)*: Executive Panel #2 on Governing AI Risk Without Slowing Innovation: Compliance, Board Reporting & Regulatory Frameworks.
+  - *Session 13 (12:45 – 01:10 PM ET)*: Technical Teardown on The AI-Powered SOC: Automated Triage at Scale.
+  - *Session 14 (01:10 – 01:25 PM ET)*: Closing Session — The Next 18 Months: 2027–2028 Cyber Horizon & Interactive Q&A.
+  - *Session 15 (01:25 – 02:05 PM ET)*: Closed-Door CISO Roundtable (Executive Pass Only, Private VIP Room, Chatham House Rule).
 
 ### 4. Delegate Registration & Pass Tiers
 - **Standard Virtual Pass ($199 USD)**: Full live plenary access, interactive Q&A access, and 30-day on-demand replay portal.
