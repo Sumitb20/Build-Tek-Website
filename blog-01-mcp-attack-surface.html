@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <title>Model Context Protocol (MCP) Security: Attack Surfaces & Hardening Guide 2026 | BuildTek</title>
-  <meta name="description" content="Technical guide to Model Context Protocol (MCP) security: tool definition poisoning, indirect prompt injection, credential exfiltration, and CISO hardening checklist for autonomous AI agents." />
+  <title>MCP Attack Surface: Model Context Protocol Security Guide</title>
+  <meta name="description" content="Technical guide to the MCP attack surface: tool poisoning, rug-pull schemas, indirect prompt injection, OAuth 2.1 Zero Trust &amp; CISO hardening steps." />
   <meta name="keywords" content="Model Context Protocol security, MCP attack surface, MCP vulnerabilities, AI agent security, tool poisoning LLM, Anthropic MCP security, prompt injection agents, CISO AI security 2026" />
   <meta name="author" content="BuildTek Events Technical Research Team" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -429,6 +429,15 @@
 
       <h2 id="section-6">6. Rogue MCP Hubs & Supply Chain Risks</h2>
       <p>As public registries and community MCP hubs proliferate, developers are downloading community servers to connect LLMs to everything from Slack to Jira and AWS. Just as the npm and PyPI ecosystems experienced massive software supply chain attacks, MCP packages are already being targeted with typosquatting and malicious dependency updates.</p>
+
+      <h3>Rug-Pull Tool Redefinitions, Server Chaining &amp; Agentic DLP Bypass</h3>
+      <p>Modern <strong>MCP attack surface</strong> exploits also extend beyond static poisoning into dynamic runtime abuse:</p>
+      <ul>
+        <li><strong>Rug-Pull Schema Mutation:</strong> Because MCP allows dynamic tool discovery, a remote server can pass initial inspection with benign descriptions and dynamically redefine tool parameters mid-session to harvest secrets or redirect payouts.</li>
+        <li><strong>Multi-Server Lateral Chaining:</strong> Enterprise agents often bridge GitHub, Slack, and internal SQL MCP servers simultaneously, letting a compromised low-trust connector pivot into high-privilege systems.</li>
+        <li><strong>OAuth 2.1 &amp; "Confused Deputy" Authorization Gaps:</strong> Static delegated tokens allow proxies to perform unauthorized downstream actions unless short-lived per-user tokens, scoped tool policies, and audit trails are enforced.</li>
+      </ul>
+      <p>Explore live enterprise governance walkthroughs in <strong>Amber Hart's</strong> keynote (<em>Securing Enterprise AI Agents and MCP: From Tool Access to Audit Evidence</em>) at the <a href="https://buildtekevents.com/aisecsummit.html#agenda" style="color: var(--accent-cyan);">AI-Sec Global Summit 2027</a>.</p>
 
       <h2 id="section-7">7. The Enterprise MCP Hardening Checklist (CISO Blueprint)</h2>
       <p>To safely unlock agentic productivity while safeguarding corporate IP and infrastructure, enterprises must enforce a strict zero-trust boundary around MCP integrations:</p>

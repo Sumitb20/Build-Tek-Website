@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <title>The Enterprise Guide to LLM Red Teaming: Jailbreak Defenses & MITRE ATLAS 2026 | BuildTek</title>
-  <meta name="description" content="A comprehensive enterprise guide to LLM red teaming in 2026: automated adversarial fuzzing, prompt injection evasion techniques, MITRE ATLAS matrix mapping, and defense-in-depth guardrail benchmarks." />
+  <title>Enterprise LLM Red Teaming: Banking &amp; MITRE ATLAS Guide</title>
+  <meta name="description" content="Master enterprise LLM red teaming for banking and financial services: jailbreak defenses, automated fuzzing, MITRE ATLAS mapping &amp; guardrail benchmarks." />
   <meta name="keywords" content="LLM red teaming framework, enterprise LLM security, jailbreak defenses 2026, MITRE ATLAS LLM, automated AI red teaming, prompt injection testing, CISO AI evaluation" />
   <meta name="author" content="BuildTek Events Technical Research Team" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -276,6 +276,7 @@
           <li><a href="#rt-4">4. MITRE ATLAS Matrix Mapping</a></li>
           <li><a href="#rt-5">5. Defense-in-Depth Guardrail Benchmarks</a></li>
           <li><a href="#rt-6">6. Executive CISO Action Plan</a></li>
+          <li><a href="#rt-banking">7. LLM Red Teaming for Banking &amp; FinTech</a></li>
         </ul>
       </div>
 
@@ -396,6 +397,15 @@
         <li><strong>Decoupled Privilege Architecture</strong>: Treat LLM outputs as untrusted input at the database, shell, and API layers. Never let model text string-interpolate into database queries or shell commands.</li>
         <li><strong>Audit Logging & Telemetry</strong>: Log prompt histories, tool parameter outputs, and classifier confidence scores to identify systematic reconnaissance attempts early.</li>
       </ul>
+
+      <h2 id="rt-banking">7. LLM Red Teaming for Banking &amp; Financial Services (2027 Checklist)</h2>
+      <p>Conducting <strong>LLM red teaming for banking</strong> and regulated financial institutions requires testing beyond generic toxicity into transaction integrity, fraud model evasion, and regulatory auditability:</p>
+      <ul>
+        <li><strong>Payment Dispute &amp; Customer Support Prompt Injection:</strong> Probe banking copilots with hostile chargeback descriptions, wire memos, or uploaded KYC PDFs designed to trigger unauthorized refund approvals or account lookups.</li>
+        <li><strong>Credit Underwriting &amp; AML Model Boundary Testing:</strong> Simulate multi-turn Persona/Drift jailbreaks to verify that underwriting assistants and fraud-triage agents cannot leak proprietary scoring thresholds or bypass sanctions checks.</li>
+        <li><strong>Tool-Calling Authorization &amp; Evidence Logs:</strong> Verify that autonomous finance agents enforce per-user scoped OAuth tokens and human-in-the-loop confirmation before state-changing transfers—and produce immutable audit evidence for SEC, FINRA, GLBA, RBI, and EU AI Act Annex III reviewers.</li>
+      </ul>
+      <p>Compare cross-sector adversarial playbooks at the <a href="https://buildtekevents.com/aisecsummit.html" style="color: var(--accent-cyan);">AI-Sec Global Summit 2027</a> (12 Feb) and the dedicated financial fraud briefing at the <a href="https://buildtekevents.com/global-payments-risk-summit.html" style="color: var(--accent-cyan);">Global Payments &amp; Risk Summit 2027</a> (18 June).</p>
 
       <div class="summit-banner">
         <span class="article-tag" style="background: rgba(244, 63, 94, 0.25);">LIVE DEMONSTRATIONS &bull; GLOBAL CISO SUMMIT</span>
