@@ -42,7 +42,8 @@ Ask every confirmed faculty member and community partner to link once to `https:
 2. **Amber Hart** (Regions Bank) — Keynote (*Securing Enterprise AI Agents and MCP*)
 3. **Joey Rachid** (Doppel) — Keynote (*AI-Driven Social Engineering*)
 4. **James Daniel Ferguson** (AWS) & **Rahul Anand** (Trilegal) — Panel 1 (*Fraud at Machine Speed*)
-5. **Community Partners** (e.g., `NUOecurity`, media partners listed on `aisecsummit-partners.html`)
+5. **Richard Nana Adu** (Consolidated Bank Ghana) — Panel 2 (*Governing AI Risk Without Slowing Innovation*)
+6. **Community Partners** (e.g., `NUOecurity`, media partners listed on `aisecsummit-partners.html`)
 
 **Copy-Paste Speaker/Partner Backlink Message:**
 > Hi [Name], thanks again for joining us for the AI-Sec Global Summit 2027 (12 Feb 2027). We've published your full speaker profile, session abstract, and timetable slot on our official summit briefing page: https://buildtekevents.com/aisecsummit.html  

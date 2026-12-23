@@ -443,6 +443,9 @@
         if (speakerModal) {
             const closeBtn = document.getElementById('close-speaker-bio-modal');
             const closeModal = () => {
+                if (document.activeElement && speakerModal.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
                 speakerModal.classList.remove('active');
                 speakerModal.setAttribute('aria-hidden', 'true');
             };

@@ -38,7 +38,7 @@ window.AI_SEC_CONFIG = {
         targetCISOs: 50,     // Target CISO attendance
         
         // Confirmed speakers & participating faculty
-        cisoConfirmedCount: "5 Confirmed Faculty",
+        cisoConfirmedCount: "6 Confirmed Faculty",
         seatsRegistered: null,
         
         // Set to true only when Fortune 500 company permissions are signed
@@ -201,14 +201,17 @@ window.AI_SEC_CONFIG = {
         },
         {
             id: "sp-6",
-            status: "tba",
-            sessionRole: "Panel: Governing AI Risk",
-            topic: "Governing AI Risk Without Slowing Innovation: Boardroom Reporting & SEC Mandates",
-            name: "[Speaker to be announced]",
-            title: "Chief Information Security Officer",
-            organization: "Global Enterprise",
-            photo: "",
-            linkedin: ""
+            status: "announced",
+            variant: "panel",
+            sessionRole: "PANEL 2 SPEAKER",
+            topic: "Panel 2 — Governing AI Risk Without Slowing Innovation: Compliance, Board Reporting & Regulatory Frameworks",
+            name: "Richard Nana Adu",
+            title: "Head, IT Systems & Cyber Security Audit",
+            organization: "Consolidated Bank Ghana",
+            photo: "./assets/ai-sec/richard_nana_adu.jpg",
+            banner: "./assets/ai-sec/richard_nana_adu_poster.jpg",
+            linkedin: "https://www.linkedin.com/in/richard-nana-adu-1950bb6a/",
+            sessionAbstract: "Executive Panel #2 examining practical AI risk governance, audit and compliance readiness across regulatory frameworks (EU AI Act, NIST AI RMF, SEC mandates), board-level reporting, and balancing enterprise innovation with shadow AI controls."
         }
     ],
 
