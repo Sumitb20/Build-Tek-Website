@@ -25,6 +25,17 @@
 
 ## 2. Priority Free & High-Authority Backlink Queue (Zero Independent External Backlinks Fix)
 
+### Tier 0 — URGENT 5-Minute Win: Update Existing Live Posts Still Pointing to `buildtek.in`
+Live HTTP verification on Dec 23, 2026 confirmed that your **existing November 2026 backlinks STILL point to `buildtek.in` and contain ZERO `buildtekevents.com` links** (explaining why GSC shows external links only coming via `buildtek.in`). Edit the destination URLs on these already-live pages to `https://buildtekevents.com/aisecsummit.html` for an immediate domain-authority boost:
+- **Blogspot (Dofollow, DA 97):** `https://sptrendz5245.blogspot.com/2026/11/ai-sec-global-virtual-summit-2027.html` *(verified live HTTP 200 — currently links to `buildtek.in`)*
+- **Tumblr (Dofollow, DA 95):** `https://www.tumblr.com/buildtek/832886755072049152/ai-sec-global-summit-2027-confronting-autonomous` *(verified live HTTP 200 — currently links to `buildtek.in`)*
+- **Eventbrite UK (DA 95):** `https://www.eventbrite.co.uk/e/ai-sec-global-summit-2027-the-new-ai-driven-cybersecurity-battlefield-tickets-2004584553361` *(verified live HTTP 200 — currently links to `buildtek.in`)*
+- **Substack (DA 90):** `https://curriculumcircumvenio819790.substack.com/p/announcing-the-ai-sec-global-virtual` *(verified live HTTP 200 — currently links to `buildtek.in`)*
+- **Dev.to (DA 82):** `https://dev.to/sumit_bhoyar_648066da91b9/the-new-ai-driven-cybersecurity-battlefield-ai-sec-global-virtual-summit-2027-3iaj` *(verified live HTTP 200 — currently links to `buildtek.in`)*
+- Also check your logged-in **Medium**, **10times**, and **LinkedIn Event (`7516518399259160576`)** drafts/events and swap any remaining `buildtek.in` links to `https://buildtekevents.com/aisecsummit.html`.
+
+---
+
 ### Tier A — Speaker & Partner Backlinks (Fastest Domain Authority Lift)
 Ask every confirmed faculty member and community partner to link once to `https://buildtekevents.com/aisecsummit.html` from their **company newsroom, personal blog, speaker bio page, or LinkedIn Featured section**:
 1. **Siva Sundaramoorthy** (Microsoft) — Opening Keynote (*Securing the Agentic Enterprise*)
@@ -65,3 +76,4 @@ Publish canonical-linked summaries pointing back to pillar pages (`blog-01`, `bl
 2. **OpenPR** (`openpr.com`, 1 free release / 30 days, up to 3 links)
 3. **IssueWire** (`issuewire.com`, free anchor links)
 4. **LinkedIn Articles (`linkedin.com/pulse/new`) & Hashnode / Dev.to** — Publish a concise executive preview of *"LLM Red Teaming for Banking & Financial Services"* linking directly to `https://buildtekevents.com/blog-02-llm-red-teaming-framework.html` and `https://buildtekevents.com/global-payments-risk-summit.html`.
+
