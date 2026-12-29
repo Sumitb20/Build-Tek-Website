@@ -107,3 +107,4 @@ referral: {
    - Copy channel-specific links for **LinkedIn**, **Instagram**, **Email**, and **Website**, or generate custom `utm_content` links.
    - Download vector **SVG** or raster **PNG** QR codes.
 5. **Complimentary Passes**: Never issued automatically. When a Community Partner completes promotional commitments, locate their pending Standard Pass delegate in the Registrations table, click **APPROVE COMP**, and enter the verification note.
+
