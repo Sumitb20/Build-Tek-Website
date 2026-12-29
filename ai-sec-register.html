@@ -632,14 +632,27 @@
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
 
-                <!-- Hidden Traffic & UTM Fields -->
+                <!-- Hidden Referral & Traffic Attribution Fields -->
+                <input type="hidden" name="partner_id" id="ref_partner_id" value="">
+                <input type="hidden" name="partner_name" id="ref_partner_name" value="">
+                <input type="hidden" name="referral_code" id="ref_code" value="">
+                <input type="hidden" name="first_touch_partner_id" id="ref_first_partner_id" value="">
+                <input type="hidden" name="first_touch_code" id="ref_first_code" value="">
                 <input type="hidden" name="utm_source" id="utm_source" value="">
                 <input type="hidden" name="utm_medium" id="utm_medium" value="">
                 <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
                 <input type="hidden" name="utm_content" id="utm_content" value="">
                 <input type="hidden" name="utm_term" id="utm_term" value="">
                 <input type="hidden" name="referrer" id="traffic_referrer" value="">
-                <input type="hidden" name="submission_timestamp" id="submission_timestamp" value="">
+                <input type="hidden" name="first_visit_timestamp" id="first_visit_timestamp" value="">
+                <input type="hidden" name="registration_timestamp" id="submission_timestamp" value="">
+                <input type="hidden" name="registration_id" id="registration_id" value="">
+                <input type="hidden" name="delegate_pass_type" id="delegate_pass_type" value="">
+                <input type="hidden" name="payment_status" id="payment_status" value="pending">
+                <input type="hidden" name="amount_paid" id="amount_paid" value="0">
+                <input type="hidden" name="currency" id="currency" value="USD">
+                <input type="hidden" name="transaction_id" id="transaction_id" value="">
+                <input type="hidden" name="visitor_id" id="ref_visitor_id" value="">
                 
                 <!-- Honeypot Spam Protection -->
                 <div class="honeypot-field" aria-hidden="true">
@@ -677,6 +690,7 @@
                         <label for="orgName">ORGANIZATION / COMPANY *</label>
                         <input type="text" id="orgName" name="Organization" class="cyber-input" placeholder="e.g. FinTech Global Holdings" required>
                     </div>
+                </div>
 
                 <div class="form-group-row">
                     <div class="form-group">
@@ -848,8 +862,9 @@
     </main>
 
     <!-- SCRIPTS -->
-    <script src="./assets/ai-sec/config.js?v=20261223b"></script>
-    <script src="./assets/ai-sec/main.js?v=20261223b"></script>
+    <script src="./assets/ai-sec/config.js?v=20261229a"></script>
+    <script src="./assets/ai-sec/referral-tracker.js?v=20261229a"></script>
+    <script src="./assets/ai-sec/main.js?v=20261229a"></script>
     <script>
         (function () {
             const form = document.getElementById('summit-reg-form');
@@ -911,19 +926,50 @@
 
             emailInput.addEventListener('input', validateEmailDomain);
 
-            // 3. Capture UTM parameters and referrer
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(key => {
-                    const val = urlParams.get(key) || '';
-                    const el = document.getElementById(key);
-                    if (el) el.value = val;
+            // 3. Hydrate 30-day first-party referral & UTM attribution fields + registration_start
+            if (window.aiSecReferral) {
+                window.aiSecReferral.ready().then(() => {
+                    window.aiSecReferral.hydrateRegistrationForm(form);
                 });
-                const refEl = document.getElementById('traffic_referrer');
-                if (refEl) refEl.value = document.referrer || '';
-                const timeEl = document.getElementById('submission_timestamp');
-                if (timeEl) timeEl.value = new Date().toISOString();
-            } catch (e) {}
+                window.aiSecReferral.trackRegistrationStart(form);
+            } else {
+                try {
+                    const fallbackParams = new URLSearchParams(window.location.search);
+                    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(key => {
+                        const val = fallbackParams.get(key) || '';
+                        const el = document.getElementById(key);
+                        if (el) el.value = val;
+                    });
+                    const refEl = document.getElementById('traffic_referrer');
+                    if (refEl) refEl.value = document.referrer || '';
+                    const timeEl = document.getElementById('submission_timestamp');
+                    if (timeEl) timeEl.value = new Date().toISOString();
+                } catch (e) {}
+            }
+
+            // Check returning payment gateway callback ONLY via verified server status endpoint
+            (async function checkVerifiedPaymentReturn() {
+                const qp = new URLSearchParams(window.location.search);
+                const regId = qp.get('reg_id');
+                if (!regId || !window.aiSecReferral) return;
+                const statusData = await window.aiSecReferral.verifyRegistrationPaymentStatus(regId);
+                if (!statusData) return;
+                form.style.display = 'none';
+                overlay.classList.add('active');
+                if (statusData.payment_status === 'paid') {
+                    successBadge.textContent = `PAYMENT VERIFIED // ${statusData.registration_id}`;
+                    successHeading.textContent = 'PASS CONFIRMED';
+                    successMessage.innerHTML = `Your payment of <strong>${statusData.amount_paid} ${statusData.currency}</strong> (Transaction ID: <code>${statusData.transaction_id}</code>) has been verified on our server for <strong>${statusData.pass_type}</strong>.`;
+                    standardInstantPay.style.display = 'none';
+                    whatNextBox.style.display = 'none';
+                } else {
+                    successBadge.textContent = `REGISTRATION LOGGED // ${statusData.registration_id}`;
+                    successHeading.textContent = 'AWAITING PAYMENT VERIFICATION';
+                    successMessage.innerHTML = `Current verified status: <strong>${String(statusData.payment_status || 'pending').toUpperCase()}</strong>. Payment status updates automatically once our payment webhook confirms settlement.`;
+                    standardInstantPay.style.display = statusData.pass_tier === 'standard' ? 'block' : 'none';
+                    whatNextBox.style.display = statusData.pass_tier === 'standard' ? 'none' : 'block';
+                }
+            })();
 
             // 4. Pre-select pass from query parameter
             const urlParams = new URLSearchParams(window.location.search);
@@ -968,8 +1014,7 @@
                     const verified = await window.aiSecVerifyLead.verifyFormInputs(form);
                     if (!verified) {
                         submitBtn.disabled = false;
-                        const isStandardCheck = document.getElementById('radio-standard').checked;
-                        submitBtn.innerText = isStandardCheck ? "PROCEED TO PAYMENT ($199 USD) →" : "SUBMIT APPLICATION FOR VETTING →";
+                        submitBtn.innerText = "SUBMIT REGISTRATION APPLICATION";
                         return;
                     }
                 }
@@ -978,49 +1023,82 @@
 
                 const isStandard = document.getElementById('radio-standard').checked;
                 const isExecutive = document.getElementById('radio-executive').checked;
+                const passTier = isStandard ? 'standard' : (isExecutive ? 'executive' : 'provider');
+                const passValue = isStandard ? 199 : (isExecutive ? 399 : 999);
                 const selectedPassName = isStandard ? 'Standard Virtual Pass ($199)' : (isExecutive ? 'Executive Delegate Pass ($399)' : 'Solution Provider Pass ($999)');
 
-                if (window.aiSecTrack) {
-                    window.aiSecTrack('form_submit', {
-                        form_type: 'delegate_registration',
-                        pass_tier: selectedPassName
+                let regResult = {
+                    registration_id: `REG-AISEC27-${Date.now().toString(36).toUpperCase()}`,
+                    payment_status: 'pending',
+                    payment_link_url: null
+                };
+
+                if (window.aiSecReferral) {
+                    regResult = await window.aiSecReferral.submitRegistration(form, {
+                        full_name: document.getElementById('fullName').value,
+                        work_email: document.getElementById('workEmail').value,
+                        phone: document.getElementById('phoneNumber').value,
+                        job_title: document.getElementById('jobTitle').value,
+                        organization: document.getElementById('orgName').value,
+                        country: document.getElementById('country').value,
+                        linkedin_url: document.getElementById('linkedin').value,
+                        pass_tier: passTier,
+                        pass_type: selectedPassName,
+                        tax_invoice_requested: document.getElementById('taxInvoiceReq')?.checked,
+                        company_website_hp: document.getElementById('company_website_hp').value
                     });
                 }
 
-                // Submit via fetch to FormSubmit
+                // Update instant payment button if backend issued a dynamic tagged Razorpay URL
+                const instantPayBtn = document.getElementById('btn-instant-pay');
+                if (instantPayBtn && regResult.payment_link_url) {
+                    instantPayBtn.href = regResult.payment_link_url;
+                }
+
+                // Submit via fetch to FormSubmit (preserving existing email notification workflow)
                 fetch(form.action, {
                     method: 'POST',
                     body: new FormData(form),
                     headers: { 'Accept': 'application/json' }
                 }).then(() => {
-                    handleSuccess(isStandard, selectedPassName);
+                    handleSuccess(isStandard, selectedPassName, passTier, passValue, regResult);
                 }).catch(() => {
                     // Fallback to success view
-                    handleSuccess(isStandard, selectedPassName);
+                    handleSuccess(isStandard, selectedPassName, passTier, passValue, regResult);
                 });
             });
 
-            function handleSuccess(isStandard, passName) {
+            function handleSuccess(isStandard, passName, passTier, passValue, regResult) {
                 form.style.display = 'none';
                 overlay.classList.add('active');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
 
+                const regId = regResult?.registration_id || '';
                 if (isStandard) {
-                    successBadge.textContent = "CLEARANCE VERIFIED // STANDARD ACCESS";
+                    successBadge.textContent = regId ? `CLEARANCE VERIFIED // ${regId}` : "CLEARANCE VERIFIED // STANDARD ACCESS";
                     successHeading.textContent = "REGISTRATION CONFIRMED";
-                    successMessage.innerHTML = `Your registration details for the <strong>${passName}</strong> have been logged. You may proceed directly to secure payment or check your inbox for payment confirmation details.`;
+                    successMessage.innerHTML = `Your registration details for the <strong>${passName}</strong> have been logged${regId ? ` (Ref: <code>${regId}</code>)` : ''}. You may proceed directly to secure payment or check your inbox for payment confirmation details.`;
                     standardInstantPay.style.display = 'block';
                     whatNextBox.style.display = 'none';
                 } else {
-                    successBadge.textContent = "APPLICATION RECEIVED // EXECUTIVE VETTING";
+                    successBadge.textContent = regId ? `APPLICATION RECEIVED // ${regId}` : "APPLICATION RECEIVED // EXECUTIVE VETTING";
                     successHeading.textContent = "APPLICATION UNDER REVIEW";
-                    successMessage.innerHTML = `Your credentials for the <strong>${passName}</strong> have been submitted to the executive vetting board. To preserve peer seniority, our team will review your registration and email your confirmation and secure payment invoice within 1 business day.`;
+                    successMessage.innerHTML = `Your credentials for the <strong>${passName}</strong> have been submitted to the executive vetting board${regId ? ` (Ref: <code>${regId}</code>)` : ''}. To preserve peer seniority, our team will review your registration and email your confirmation and secure payment invoice within 1 business day.`;
                     standardInstantPay.style.display = 'none';
                     whatNextBox.style.display = 'block';
                 }
 
-                if (window.aiSecTrack) {
-                    window.aiSecTrack('sign_up', { pass_type: passName });
+                if (window.aiSecReferral) {
+                    window.aiSecReferral.trackRegistrationComplete({
+                        registration_id: regId,
+                        pass_tier: passTier,
+                        pass_type: passName,
+                        value: passValue,
+                        currency: 'USD',
+                        payment_status: regResult?.payment_status || 'pending'
+                    });
+                } else if (window.aiSecTrack) {
+                    window.aiSecTrack('registration_complete', { pass_type: passName, registration_id: regId });
                 }
             }
         })();

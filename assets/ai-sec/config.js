@@ -282,6 +282,34 @@ window.AI_SEC_CONFIG = {
         metaPixelId: "",        // e.g. "123456789012345"
         linkedInPartnerId: "",  // e.g. "5432109"
         cookieConsentCookieName: "aisec_cookie_consent_v1"
+    },
+
+    // --------------------------------------------------------------------------
+    // 11. REFERRAL & PARTNER ATTRIBUTION ENGINE
+    // --------------------------------------------------------------------------
+    referral: {
+        eventSlug: "ai-sec-2027",
+        attributionWindowDays: 30,
+        storageKey: "aisec_ref_attr_v1",
+        cookieName: "aisec_ref_attr",
+        visitorCookieName: "aisec_vid",
+        // Automatically uses same-origin API on localhost/127.0.0.1.
+        // Set sameOriginApiEnabled: true once AWS Amplify rewrites (/api/*, /r/*) proxy to your backend,
+        // or set apiBaseUrl: "https://your-referral-backend.example.com".
+        apiBaseUrl: "",
+        sameOriginApiEnabled: false,
+        staticPartners: {
+            nuoecurity: {
+                partner_id: 1,
+                partner_name: "NUOecurity",
+                partner_type: "Community Partner",
+                referral_code: "nuoecurity",
+                utm_source_alias: "nuoecurity",
+                default_utm_medium: "community_partner",
+                default_utm_campaign: "aisec2027",
+                status: "active"
+            }
+        }
     }
 };
 

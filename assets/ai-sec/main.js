@@ -57,20 +57,30 @@
         eventParams.page_location = window.location.href;
         eventParams.page_title = document.title;
 
-        // Attach stored UTMs if present
+        // Attach stored UTMs & partner attribution if present
         try {
             const savedUtms = JSON.parse(sessionStorage.getItem('aisec_utm_params') || '{}');
             Object.assign(eventParams, savedUtms);
         } catch (e) { }
 
+        // Enforce strict zero-PII policy before dispatching to GA4/ad pixels
+        const piiRegex = /^(email|work_email|name|full_name|phone|phone_number|mobile|linkedin|linkedin_url|password)$/i;
+        const safeParams = {};
+        Object.keys(eventParams).forEach((key) => {
+            if (piiRegex.test(key)) return;
+            const val = eventParams[key];
+            if (typeof val === 'string' && /@/.test(val) && key !== 'page_location') return;
+            if (val !== undefined && val !== null && val !== '') safeParams[key] = val;
+        });
+
         // Google Analytics 4
         if (typeof window.gtag === 'function') {
-            window.gtag('event', eventName, eventParams);
+            window.gtag('event', eventName, safeParams);
         }
 
         // Meta Pixel (if consent granted and ID configured)
         if (typeof window.fbq === 'function' && window.hasAdConsent) {
-            window.fbq('trackCustom', eventName, eventParams);
+            window.fbq('trackCustom', eventName, safeParams);
         }
 
         // LinkedIn Insight (if consent granted and ID configured)
@@ -778,6 +788,9 @@
                 try { localStorage.setItem(consentKey, 'granted'); } catch (e) { }
                 if (consentBanner) consentBanner.style.display = 'none';
                 activatePixels();
+                if (window.aiSecReferral && window.aiSecReferral.applyConsentChange) {
+                    window.aiSecReferral.applyConsentChange('granted');
+                }
                 window.aiSecTrack('cookie_consent_granted');
             });
         }
@@ -787,6 +800,9 @@
                 try { localStorage.setItem(consentKey, 'declined'); } catch (e) { }
                 if (consentBanner) consentBanner.style.display = 'none';
                 window.hasAdConsent = false;
+                if (window.aiSecReferral && window.aiSecReferral.applyConsentChange) {
+                    window.aiSecReferral.applyConsentChange('declined');
+                }
                 window.aiSecTrack('cookie_consent_declined');
             });
         }
@@ -849,7 +865,11 @@
                 if (link.href.includes('pass=standard')) passParam = 'standard';
                 else if (link.href.includes('pass=executive')) passParam = 'executive';
                 else if (link.href.includes('pass=provider')) passParam = 'provider';
-                window.aiSecTrack('register_click', { pass_type: passParam });
+                if (window.aiSecReferral && window.aiSecReferral.trackRegistrationClick) {
+                    window.aiSecReferral.trackRegistrationClick({ pass_type: passParam });
+                } else {
+                    window.aiSecTrack('registration_click', { pass_type: passParam });
+                }
             });
         });
 

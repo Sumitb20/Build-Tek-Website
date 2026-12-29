@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner & Referral Management | BuildTek Events Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../../assets/ai-sec/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261229a">
+</head>
+<body>
+
+  <!-- AUTHENTICATION GATE -->
+  <section id="login-view" class="auth-wrap">
+    <div class="auth-card">
+      <span class="brand-badge">BUILDTEK EVENTS // PRIVATE ADMIN</span>
+      <h1>Referral Intelligence Portal</h1>
+      <p>Sign in with your administrator credentials to manage partner links, registrations, and verified settlements.</p>
+      <div id="login-error" class="error-msg hidden" role="alert"></div>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-username">USERNAME</label>
+          <input type="text" id="login-username" class="input" value="admin" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">PASSWORD</label>
+          <input type="password" id="login-password" class="input" autocomplete="current-password" required>
+        </div>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; padding:0.75rem;">
+          UNLOCK ADMIN DASHBOARD
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="dashboard-view" class="hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-badge">BUILDTEK EVENTS</span>
+        <h1 class="brand-title">Referral &amp; Partner Analytics</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-new-event" class="btn btn-sm">+ NEW EVENT</button>
+        <button type="button" id="btn-new-partner" class="btn btn-primary btn-sm">+ ADD PARTNER</button>
+        <button type="button" id="btn-export-partners-csv" class="btn btn-sm">EXPORT PARTNERS CSV</button>
+        <button type="button" id="btn-export-regs-csv" class="btn btn-sm">EXPORT REGISTRATIONS CSV</button>
+        <a href="/aisecsummit.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm">VIEW SUMMIT ↗</a>
+        <button type="button" id="btn-logout" class="btn btn-danger btn-sm">LOGOUT</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI GRID -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Active Partners</div>
+          <div class="kpi-value" id="kpi-partners">0</div>
+          <div class="kpi-sub" id="kpi-clicks-sub">0 total clicks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Referral Visitors</div>
+          <div class="kpi-value" id="kpi-visitors">0</div>
+          <div class="kpi-sub">30-day bot-filtered</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Registrations</div>
+          <div class="kpi-value" id="kpi-registrations">0</div>
+          <div class="kpi-sub" id="kpi-comp-sub">0 complimentary</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Paid Registrations</div>
+          <div class="kpi-value" id="kpi-paid">0</div>
+          <div class="kpi-sub" id="kpi-refund-sub">0 cancelled/refunded</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value" id="kpi-revenue">$0.00</div>
+          <div class="kpi-sub">Webhook verified</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Conversion Rate</div>
+          <div class="kpi-value" id="kpi-conversion">0%</div>
+          <div class="kpi-sub">Registrations / Visitors</div>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="filter-bar" aria-label="Dashboard Filters">
+        <div>
+          <label for="filter-event">EVENT</label>
+          <select id="filter-event" class="select">
+            <option value="">All Events</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-type">PARTNER TYPE</label>
+          <select id="filter-type" class="select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-status">STATUS</label>
+          <select id="filter-status" class="select">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-from">FROM DATE</label>
+          <input type="date" id="filter-from" class="input">
+        </div>
+        <div>
+          <label for="filter-to">TO DATE</label>
+          <input type="date" id="filter-to" class="input">
+        </div>
+        <div>
+          <label for="filter-search">SEARCH</label>
+          <input type="search" id="filter-search" class="input" placeholder="Partner, code, email...">
+        </div>
+        <div>
+          <button type="button" id="btn-apply-filters" class="btn btn-primary" style="width:100%;">APPLY FILTERS</button>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Traffic &amp; Conversion Timeline</h2>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" id="btn-chart-daily" class="btn btn-primary btn-sm">DAILY</button>
+              <button type="button" id="btn-chart-weekly" class="btn btn-sm">WEEKLY</button>
+            </div>
+          </div>
+          <div id="timeline-chart" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Partner Performance Comparison</h2>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted);">Visitors vs Registrations</span>
+          </div>
+          <div id="comparison-chart" class="chart-box"></div>
+        </div>
+      </section>
+
+      <!-- PARTNER PERFORMANCE TABLE (EXACT 10 REQUIRED COLUMNS) -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Partner Performance Breakdown</h2>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Last valid referral attribution &bull; Bot traffic excluded</span>
+        </div>
+        <div class="table-scroll">
+          <table id="partners-table">
+            <thead>
+              <tr>
+                <th>Partner Name</th>
+                <th>Partner Type</th>
+                <th>Referral Link</th>
+                <th>Clicks</th>
+                <th>Unique Visitors</th>
+                <th>Registrations</th>
+                <th>Paid Registrations</th>
+                <th>Conversion Rate</th>
+                <th>Revenue</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="partners-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REGISTRATION-LEVEL ATTRIBUTION TABLE -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Registration-Level Attribution &amp; Payment Verification</h2>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <select id="filter-payment-status" class="select" style="width:auto; padding:0.4rem 0.65rem; font-size:0.8rem;">
+              <option value="">All Payment Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="complimentary">Complimentary</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="refunded">Refunded</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="registrations-table">
+            <thead>
+              <tr>
+                <th>Registration ID</th>
+                <th>Delegate</th>
+                <th>Pass &amp; Amount</th>
+                <th>Primary Partner</th>
+                <th>First-Touch</th>
+                <th>UTM Source / Campaign</th>
+                <th>Payment Status</th>
+                <th>Transaction ID</th>
+                <th>Registered At</th>
+                <th>Admin Controls</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PARTNER ADD / EDIT MODAL -->
+  <div id="partner-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 class="panel-title" id="partner-modal-title">Add New Partner</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="partner-modal">CLOSE ✕</button>
+      </div>
+      <form id="partner-form">
+        <input type="hidden" id="pm-id">
+        <div class="modal-grid-2">
+          <div class="field">
+            <label for="pm-event">EVENT *</label>
+            <select id="pm-event" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="pm-name">PARTNER NAME *</label>
+            <input type="text" id="pm-name" class="input" required placeholder="e.g. CyberSec Guild">
+          </div>
+          <div class="field">
+            <label for="pm-type">PARTNER TYPE *</label>
+            <select id="pm-type" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="pm-code">REFERRAL CODE * (a-z, 0-9, -, _)</label>
+            <input type="text" id="pm-code" class="input mono" required placeholder="e.g. cybersecguild">
+          </div>
+          <div class="field">
+            <label for="pm-medium">DEFAULT UTM MEDIUM</label>
+            <input type="text" id="pm-medium" class="input mono" value="community_partner">
+          </div>
+          <div class="field">
+            <label for="pm-campaign">DEFAULT UTM CAMPAIGN</label>
+            <input type="text" id="pm-campaign" class="input mono" value="aisec2027">
+          </div>
+          <div class="field">
+            <label for="pm-partnership-type">PARTNERSHIP MODEL</label>
+            <input type="text" id="pm-partnership-type" class="input" value="Non-financial">
+          </div>
+          <div class="field">
+            <label for="pm-commission">COMMISSION (%)</label>
+            <input type="number" id="pm-commission" class="input" min="0" max="100" step="0.5" value="0">
+          </div>
+          <div class="field">
+            <label for="pm-target">MANDATORY REGISTRATION TARGET</label>
+            <input type="text" id="pm-target" class="input" value="None">
+          </div>
+          <div class="field">
+            <label for="pm-comp-limit">COMPLIMENTARY STANDARD PASSES QUOTA</label>
+            <input type="number" id="pm-comp-limit" class="input" min="0" step="1" value="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pm-status">STATUS</label>
+          <select id="pm-status" class="select">
+            <option value="active">Active</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pm-notes">PARTNERSHIP TERMS &amp; INTERNAL NOTES</label>
+          <textarea id="pm-notes" class="textarea" rows="3"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn" data-close-modal="partner-modal">CANCEL</button>
+          <button type="submit" class="btn btn-primary">SAVE PARTNER</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INDIVIDUAL PARTNER REPORT + LINKS + QR CODE MODAL -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="rm-title">Partner Report</h2>
+          <div class="mono" style="font-size:0.76rem; color:var(--cyan); margin-top:0.2rem;" id="rm-subtitle"></div>
+        </div>
+        <div style="display:flex; gap:0.45rem;">
+          <button type="button" id="rm-export-csv" class="btn btn-sm">EXPORT PARTNER CSV</button>
+          <button type="button" class="btn btn-sm" data-close-modal="report-modal">CLOSE ✕</button>
+        </div>
+      </div>
+
+      <div id="rm-terms-box" class="panel" style="padding:0.9rem; margin-bottom:1rem;"></div>
+
+      <div class="panel" style="padding:1rem; margin-bottom:1rem;">
+        <h3 class="panel-title" style="font-size:0.92rem; margin-bottom:0.75rem;">Dedicated Channel Links &amp; Branded Redirect</h3>
+        <div id="rm-links-list"></div>
+        <form id="rm-custom-link-form" style="margin-top:0.85rem; display:grid; grid-template-columns:1fr 1fr auto; gap:0.5rem;">
+          <input type="text" id="rm-new-channel" class="input" placeholder="Channel name (e.g. webinar, x_twitter)" required>
+          <input type="text" id="rm-new-content" class="input mono" placeholder="utm_content tag" required>
+          <button type="submit" class="btn btn-primary btn-sm">+ GENERATE LINK</button>
+        </form>
+      </div>
+
+      <div class="panel" style="padding:1rem; margin-bottom:1rem;">
+        <div class="panel-head" style="margin-bottom:0.65rem;">
+          <h3 class="panel-title" style="font-size:0.92rem;">Downloadable Referral QR Code</h3>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <select id="rm-qr-mode" class="select" style="width:auto; padding:0.35rem 0.6rem; font-size:0.78rem;">
+              <option value="short">Branded Short Link (/r/code)</option>
+              <option value="ref">Direct Link (?ref=code)</option>
+              <option value="utm">UTM Campaign Link</option>
+            </select>
+            <a id="rm-qr-dl-svg" href="#" class="btn btn-sm" download>DOWNLOAD SVG</a>
+            <a id="rm-qr-dl-png" href="#" class="btn btn-primary btn-sm" download>DOWNLOAD PNG</a>
+          </div>
+        </div>
+        <div style="display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap;">
+          <div class="qr-preview-box">
+            <img id="rm-qr-img" src="" alt="Partner Referral QR Code" width="160" height="160">
+          </div>
+          <div style="font-size:0.84rem; color:var(--muted); max-width:460px;">
+            Share this QR code on event flyers, webinar slides, LinkedIn banners, and partner newsletters. Scanning routes visitors directly through attribution verification.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:1rem; margin-bottom:0;">
+        <h3 class="panel-title" style="font-size:0.92rem; margin-bottom:0.75rem;">Funnel &amp; Channel Metrics</h3>
+        <div id="rm-metrics-summary"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD EVENT MODAL -->
+  <div id="event-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="panel-head">
+        <h2 class="panel-title">Create New Summit / Event</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="event-modal">CLOSE ✕</button>
+      </div>
+      <form id="event-form">
+        <div class="field">
+          <label for="ev-name">EVENT NAME *</label>
+          <input type="text" id="ev-name" class="input" required placeholder="e.g. Global Cyber Resilience Forum 2027">
+        </div>
+        <div class="field">
+          <label for="ev-slug">EVENT SLUG *</label>
+          <input type="text" id="ev-slug" class="input mono" required placeholder="e.g. cyber-resilience-2027">
+        </div>
+        <div class="field">
+          <label for="ev-date">EVENT DATE *</label>
+          <input type="date" id="ev-date" class="input" required>
+        </div>
+        <div class="field">
+          <label for="ev-landing">LANDING PAGE PATH *</label>
+          <input type="text" id="ev-landing" class="input mono" required value="/aisecsummit.html">
+        </div>
+        <div class="field">
+          <label for="ev-campaign">DEFAULT UTM CAMPAIGN *</label>
+          <input type="text" id="ev-campaign" class="input mono" required value="aisec2027">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn" data-close-modal="event-modal">CANCEL</button>
+          <button type="submit" class="btn btn-primary">CREATE EVENT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="./app.js?v=20261229a"></script>
+</body>
+</html>
+

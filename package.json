@@ -1,0 +1,19 @@
+{
+  "name": "buildtek-events-referral-system",
+  "version": "1.0.0",
+  "description": "Zero-bloat, open-source referral tracking, server-side Razorpay webhook verification, and admin analytics system for Build Tek Events.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "migrate": "node --no-warnings server/db/cli.js migrate",
+    "seed": "node --no-warnings server/db/cli.js seed",
+    "hash-password": "node --no-warnings server/db/cli.js hash-password",
+    "generate-qr": "node --no-warnings server/db/cli.js generate-qr",
+    "test": "node --no-warnings --test server/test/*.test.js"
+  }
+}
+

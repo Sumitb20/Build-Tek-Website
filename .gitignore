@@ -2,6 +2,21 @@
 *.zip
 *.tar.gz
 
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+*.sqlite
+*.sqlite-*
+*.db
+server/data/*.sqlite*
+server/data/*.db*
+
+# Node dependencies
+node_modules/
+
 # Python cache & temporary scripts
 __pycache__/
 *.pyc
@@ -13,4 +28,3 @@ _build/__pycache__/
 Thumbs.db
 .vscode/
 .idea/
-
