@@ -38,7 +38,7 @@ window.AI_SEC_CONFIG = {
         targetCISOs: 50,     // Target CISO attendance
         
         // Confirmed speakers & participating faculty
-        cisoConfirmedCount: "6 Confirmed Faculty",
+        cisoConfirmedCount: "7 Confirmed Faculty",
         seatsRegistered: null,
         
         // Set to true only when Fortune 500 company permissions are signed
@@ -212,6 +212,21 @@ window.AI_SEC_CONFIG = {
             banner: "./assets/ai-sec/richard_nana_adu_poster.jpg",
             linkedin: "https://www.linkedin.com/in/richard-nana-adu-1950bb6a/",
             sessionAbstract: "Executive Panel #2 examining practical AI risk governance, audit and compliance readiness across regulatory frameworks (EU AI Act, NIST AI RMF, SEC mandates), board-level reporting, and balancing enterprise innovation with shadow AI controls."
+        },
+        {
+            id: "sp-7",
+            status: "announced",
+            variant: "panel",
+            sessionRole: "PANEL 2 SPEAKER",
+            topic: "Panel 2 — Governing AI Risk Without Slowing Innovation: Compliance, Board Reporting & Regulatory Frameworks",
+            name: "Luis M. Cifuentes",
+            title: "Chief Compliance Officer (CAMS, CCRP)",
+            organization: "Banco Bradesco S.A.",
+            photo: "./assets/ai-sec/luis_m_cifuentes.jpg",
+            banner: "./assets/ai-sec/luis_m_cifuentes_poster.jpg",
+            linkedin: "https://www.linkedin.com/in/luis-m-cifuentes-larrain-cams-ccrp-19679013/",
+            bio: "Multilingual and multicultural executive with broad experience in the global financial industry across the Americas, the Caribbean, and Europe, currently serving as Chief Compliance Officer at Banco Bradesco S.A. Completed the Risk Management for Corporate Leaders program at Harvard Business School and holds Certified Compliance and Regulatory Professional (CCRP) from Pace University Lubin School of Business and Certified Anti-Money Laundering Specialist (CAMS) credentials. Previously served as Chief Compliance Officer at Bladex New York Agency, VP Head of AML Transaction Surveillance Unit at Sumitomo Mitsui Banking Corporation (SMBC), and First VP Compliance Officer at Banco de Chile, bringing deep expertise in enterprise risk governance, compliance and IT controls, and regulatory engagement.",
+            sessionAbstract: "Executive Panel #2 examining enterprise AI risk governance, banking compliance, IT and model controls, board-level regulatory reporting (EU AI Act, NIST AI RMF, SEC mandates), and scaling compliant AI innovation."
         }
     ],
 

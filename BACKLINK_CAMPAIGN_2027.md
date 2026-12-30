@@ -42,7 +42,7 @@ Ask every confirmed faculty member and community partner to link once to `https:
 2. **Amber Hart** (Regions Bank) — Keynote (*Securing Enterprise AI Agents and MCP*)
 3. **Joey Rachid** (Doppel) — Keynote (*AI-Driven Social Engineering*)
 4. **James Daniel Ferguson** (AWS) & **Rahul Anand** (Trilegal) — Panel 1 (*Fraud at Machine Speed*)
-5. **Richard Nana Adu** (Consolidated Bank Ghana) — Panel 2 (*Governing AI Risk Without Slowing Innovation*)
+5. **Richard Nana Adu** (Consolidated Bank Ghana) & **Luis M. Cifuentes** (Banco Bradesco S.A.) — Panel 2 (*Governing AI Risk Without Slowing Innovation*)
 6. **Community Partners** (e.g., `NUOecurity`, media partners listed on `aisecsummit-partners.html`)
 
 **Copy-Paste Speaker/Partner Backlink Message:**
