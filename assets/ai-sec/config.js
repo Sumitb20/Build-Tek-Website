@@ -323,6 +323,16 @@ window.AI_SEC_CONFIG = {
                 default_utm_medium: "community_partner",
                 default_utm_campaign: "aisec2027",
                 status: "active"
+            },
+            wiredbusiness: {
+                partner_id: 2,
+                partner_name: "WiredBusiness",
+                partner_type: "Media Partner",
+                referral_code: "wiredbusiness",
+                utm_source_alias: "wiredbusiness",
+                default_utm_medium: "media_partner",
+                default_utm_campaign: "aisec2027",
+                status: "active"
             }
         }
     }

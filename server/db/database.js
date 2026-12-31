@@ -239,6 +239,46 @@ export function seedInitialData(db, publicBaseUrl = 'https://buildtekevents.com'
       syncPartnerLinks(db, nuo.id, publicBaseUrl);
     }
 
+    db.prepare(`
+      INSERT INTO partners (
+        event_id,
+        partner_name,
+        partner_type,
+        referral_code,
+        utm_source_alias,
+        default_utm_medium,
+        default_utm_campaign,
+        partnership_type,
+        commission_rate,
+        mandatory_target,
+        complimentary_passes_limit,
+        complimentary_passes_approved,
+        status,
+        notes
+      ) VALUES (
+        ?,
+        'WiredBusiness',
+        'Media Partner',
+        'wiredbusiness',
+        'wiredbusiness',
+        'media_partner',
+        'aisec2027',
+        'Non-financial',
+        0.0,
+        'Website listing, 1 pre-event article, 3 LinkedIn, 2 social, newsletter, 1 post-event coverage',
+        2,
+        0,
+        'active',
+        'Official Media Partner (Vittoria Elliott, contact@thewiredbusiness.com). Asset exchange by 8 Jan 2027; listing & announcement 12 Jan 2027. Complimentary passes approved manually only after promotional deliverables go live. Never expose delegate PII.'
+      )
+      ON CONFLICT(referral_code) DO NOTHING
+    `).run(event.id);
+
+    const wb = db.prepare("SELECT id FROM partners WHERE referral_code = 'wiredbusiness'").get();
+    if (wb) {
+      syncPartnerLinks(db, wb.id, publicBaseUrl);
+    }
+
     db.exec('COMMIT;');
   } catch (err) {
     db.exec('ROLLBACK;');

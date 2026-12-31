@@ -97,6 +97,14 @@ test('BuildTek Referral Tracking System — Full E2E Flow', async (t) => {
     assert.equal(nuo.complimentary_passes_limit, 2);
     assert.equal(nuo.complimentary_passes_approved, 0);
     assert.equal(nuo.status, 'active');
+
+    const wb = db.prepare("SELECT p.*, e.name AS event_name FROM partners p JOIN events e ON e.id = p.event_id WHERE p.referral_code = 'wiredbusiness'").get();
+    assert.ok(wb);
+    assert.equal(wb.partner_name, 'WiredBusiness');
+    assert.equal(wb.partner_type, 'Media Partner');
+    assert.equal(wb.default_utm_medium, 'media_partner');
+    assert.equal(wb.complimentary_passes_limit, 2);
+    assert.equal(wb.status, 'active');
   });
 
   await t.test('2. Admin endpoints reject unauthenticated access cleanly (401)', async () => {
@@ -133,6 +141,14 @@ test('BuildTek Referral Tracking System — Full E2E Flow', async (t) => {
     assert.equal(vUtm.valid, true);
     assert.equal(vRef.partner.partner_id, vUtm.partner.partner_id);
     assert.equal(vRef.partner.partner_name, 'NUOecurity');
+
+    // WiredBusiness short redirect & UTM alias verification
+    const wbRedirect = await browserFetch('/r/wiredbusiness?ch=linkedin', { redirect: 'manual' });
+    assert.equal(wbRedirect.status, 302);
+    assert.match(wbRedirect.headers.get('location'), /^\/aisecsummit\.html\?ref=wiredbusiness&utm_source=wiredbusiness&utm_medium=media_partner&utm_campaign=aisec2027&utm_content=linkedin/);
+    const vWb = await (await browserFetch('/api/partners/validate?utm_source=wiredbusiness&utm_medium=media_partner&utm_campaign=aisec2027')).json();
+    assert.equal(vWb.valid, true);
+    assert.equal(vWb.partner.partner_name, 'WiredBusiness');
 
     // Invalid referral code rejected without recording partner click
     const vInv = await (await browserFetch('/api/partners/validate?ref=nonexistent_partner')).json();
